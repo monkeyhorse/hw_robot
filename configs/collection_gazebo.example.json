@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "mode": "gazebo",
+  "scene_id": "collection-gazebo-example",
+  "map_file": "../simulation/home/home.yaml",
+  "collect_review": true,
+  "ros_config": {
+    "action_name": "/navigate_to_pose",
+    "image_topic": "/intel_realsense_r200_depth/image_raw",
+    "cmd_vel_topic": "/cmd_vel",
+    "map_frame": "map",
+    "base_frame": "base_link",
+    "use_sim_time": true,
+    "max_image_age_seconds": 3.0
+  },
+  "points": [
+    {"point_id": "example_point", "room": "simulation", "target_type": "collection", "pose": {"x": -1.5, "y": -2.2, "yaw": 0}, "review_pose": null}
+  ]
+}

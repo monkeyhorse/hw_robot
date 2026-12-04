@@ -1,0 +1,31 @@
+{
+  "dataset": "jackstev/hw1-image-light-sources-on-off",
+  "revision": "997cc134fa57d70a708dd877b9a1c2b5271f4db2",
+  "author": "jackstev",
+  "license": "CC BY 4.0",
+  "source": "https://huggingface.co/datasets/jackstev/hw1-image-light-sources-on-off",
+  "scope": "30 original teaching photographs, 320 marked synthetic train variants; only original images will be used. Not representative home safety accuracy.",
+  "files": [
+    {
+      "split": "train",
+      "file": "data/public_light_states/train.parquet",
+      "sha256": "8b9f2dca29a332ef671141419a8b287a80b05bb95b39faae1f86af1e6c301edd",
+      "source": "https://huggingface.co/datasets/jackstev/hw1-image-light-sources-on-off/resolve/997cc134fa57d70a708dd877b9a1c2b5271f4db2/data/train-00000-of-00001.parquet",
+      "bytes": 16078981
+    },
+    {
+      "split": "validation",
+      "file": "data/public_light_states/validation.parquet",
+      "sha256": "a72fc56d38063fb75b3b55eb409a965b1ebf35b89e393de3abb62e4d67ee3bd4",
+      "source": "https://huggingface.co/datasets/jackstev/hw1-image-light-sources-on-off/resolve/997cc134fa57d70a708dd877b9a1c2b5271f4db2/data/validation-00000-of-00001.parquet",
+      "bytes": 259543
+    },
+    {
+      "split": "test",
+      "file": "data/public_light_states/test.parquet",
+      "sha256": "4c7b92fd7e8113a889329d2a8aee3a80abfb8ca4dcb0cfe43fd6ee000ed63d89",
+      "source": "https://huggingface.co/datasets/jackstev/hw1-image-light-sources-on-off/resolve/997cc134fa57d70a708dd877b9a1c2b5271f4db2/data/test-00000-of-00001.parquet",
+      "bytes": 303606
+    }
+  ]
+}

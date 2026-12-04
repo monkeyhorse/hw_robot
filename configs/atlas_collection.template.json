@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "mode": "hardware",
+  "scene_id": "atlas-first-collection",
+  "map_file": null,
+  "collect_review": true,
+  "confirmed": {
+    "physical_stop": false,
+    "vendor_navigation": false,
+    "localization": false,
+    "sensors": false,
+    "map_and_poses": false
+  },
+  "ros_config": {
+    "action_name": "/navigate_to_pose",
+    "image_topic": null,
+    "cmd_vel_topic": "/cmd_vel",
+    "map_frame": "map",
+    "base_frame": null,
+    "use_sim_time": false,
+    "image_qos": "sensor_data",
+    "max_image_age_seconds": 3.0
+  },
+  "points": [
+    {"point_id": "point_01", "room": "待确认", "target_type": "collection", "pose": null, "review_pose": null}
+  ]
+}

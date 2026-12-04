@@ -1,0 +1,39 @@
+{
+  "face_samples": [
+    {
+      "name": "david1.jpg",
+      "cosine_cpu_npu": 0.9999845623970032,
+      "sface_ms": 6.49
+    },
+    {
+      "name": "david2.jpg",
+      "cosine_cpu_npu": 0.9999837279319763,
+      "sface_ms": 6.16
+    }
+  ],
+  "board_gallery_members": 1,
+  "cross_photo_match": "registered",
+  "existing_gallery_photo_match": true,
+  "pose_replays": [
+    {
+      "sample": "fall-01-cam0-rgb-only.mp4",
+      "frames": 32,
+      "first_alert_s": 3.67,
+      "labels": {
+        "upright": 20,
+        "unclear": 1,
+        "horizontal": 1,
+        "fall_candidate": 5
+      }
+    },
+    {
+      "sample": "adl-01-cam0-rgb-only.mp4",
+      "frames": 30,
+      "first_alert_s": null,
+      "labels": {
+        "upright": 24,
+        "unclear": 4
+      }
+    }
+  ]
+}

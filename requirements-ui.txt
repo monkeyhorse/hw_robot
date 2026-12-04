@@ -1,0 +1,3 @@
+# Local operator interface, separate from ROS/system Python dependencies.
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1

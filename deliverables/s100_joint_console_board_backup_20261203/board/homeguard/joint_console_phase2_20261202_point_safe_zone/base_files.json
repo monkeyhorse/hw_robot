@@ -1,0 +1,8 @@
+{
+  "homeguard_phase1/console.py": "4670f2641b6afa51d261cfa9fb07ae7208b74e87dd6e35e9b2de28eb050ce411",
+  "homeguard_phase1/phase2_panel.py": "4c473795c26c14b294c478c9a91ad805c46cc7ef100723f7d16ee9986ec50c0b",
+  "homeguard_phase1/inspection_points.py": "a9957a54993e2f7b30ba4ef0cca9978ca1ea961447756ac2fd79a28905020eeb",
+  "homeguard_phase1/phase2_mission.py": "088d522ea38d9a7f4d04e547fc6d9adf20d5cd28111b48e03cffb0b677f37229",
+  "homeguard_phase1/phase2_nav.py": "79ed6c48223d4a896cc0c14e808b4cd919fcb1c4897f8632b689694e21372c6e",
+  "homeguard_phase1/teaching_preview.py": "07363ad638f3e42eb7a62c574088837ec654373a8f47f810c2a2d75cd7ae5861"
+}

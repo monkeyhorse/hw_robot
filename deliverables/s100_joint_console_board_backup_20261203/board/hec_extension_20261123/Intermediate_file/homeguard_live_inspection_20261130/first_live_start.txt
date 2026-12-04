@@ -1,0 +1,13 @@
+Running as unit: homeguard-live-velocity.service
+Running as unit: homeguard-live-localization.service
+Wheel odometry and calibrated IMU are active in EKF with fresh fused output.
+AMCL pose and current map-to-odometry transform are available.
+Running as unit: homeguard-live-navigation.service
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/home/wheeltec/homeguard/joint_console_phase2_20261129/homeguard_phase1/phase2_nav.py", line 130, in preflight
+    maximum = self._param("/velocity_smoother", "max_velocity").double_array_value
+  File "/home/wheeltec/homeguard/joint_console_phase2_20261129/homeguard_phase1/phase2_nav.py", line 110, in _param
+    raise NavigationError(f"缺少配置 {name}")
+homeguard_phase1.phase2_nav.NavigationError: 缺少配置 max_velocity
+Running as unit: homeguard-joint-console-phase2.service

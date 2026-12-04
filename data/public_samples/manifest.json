@@ -1,0 +1,35 @@
+{
+  "scope": "Public smoke test; no real home accuracy claim",
+  "entries": [
+    {
+      "id": "mediapipe_pose",
+      "image": "data/public_samples/mediapipe_pose.jpg",
+      "source": "https://storage.googleapis.com/mediapipe-assets/pose.jpg",
+      "sha256": "c8a830ed683c0276d713dd5aeda28f415f10cd6291972084a40d0d8b934ed62b",
+      "session": "mediapipe_pose",
+      "expected_foreground_people": 1,
+      "annotation_scope": "Foreground count reviewed manually; background crowd not annotated; no boxes or fall/identity ground truth",
+      "use": "Public model smoke test only; not team-collected home data"
+    },
+    {
+      "id": "opencv_messi5",
+      "image": "data/public_samples/opencv_messi5.jpg",
+      "source": "https://raw.githubusercontent.com/opencv/opencv/4.x/samples/data/messi5.jpg",
+      "sha256": "1d570e49654e84c7a943918537bd9e5e1ef82920152e147c834006e235be97c9",
+      "session": "opencv_messi5",
+      "expected_foreground_people": 1,
+      "annotation_scope": "Foreground count reviewed manually; background crowd not annotated; no boxes or fall/identity ground truth",
+      "use": "Public model smoke test only; not team-collected home data"
+    },
+    {
+      "id": "opencv_basketball1",
+      "image": "data/public_samples/opencv_basketball1.png",
+      "source": "https://raw.githubusercontent.com/opencv/opencv/4.x/samples/data/basketball1.png",
+      "sha256": "ba06f6701f7260998b430c39b6557f775497e6ce7b1a74f0b7ea6af371bf54a6",
+      "session": "opencv_basketball1",
+      "expected_foreground_people": 2,
+      "annotation_scope": "Foreground count reviewed manually; background crowd not annotated; no boxes or fall/identity ground truth",
+      "use": "Public model smoke test only; not team-collected home data"
+    }
+  ]
+}

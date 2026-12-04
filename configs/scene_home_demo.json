@@ -1,0 +1,156 @@
+{
+  "scene_id": "home_patrol_synthetic_v2",
+  "grid": {
+    "rows": [
+      "##############",
+      "#............#",
+      "#............#",
+      "#..####......#",
+      "#............#",
+      "#.....#####..#",
+      "#............#",
+      "#............#",
+      "#............#",
+      "##############"
+    ],
+    "start": [
+      1,
+      8
+    ],
+    "scenarios": {
+      "obstacle_recovery": {
+        "dynamic_obstacles": [
+          {
+            "cell": [
+              3,
+              6
+            ],
+            "trigger_step": 2
+          }
+        ]
+      }
+    }
+  },
+  "points": [
+    {
+      "point_id": "living_window",
+      "room": "living_room",
+      "target_type": "window",
+      "pose": {
+        "x": 3,
+        "y": 2,
+        "yaw": 0
+      },
+      "review_pose": {
+        "x": 5,
+        "y": 2,
+        "yaw": 0.3
+      },
+      "sample_image": "data/demo/living_window/closed_front.png",
+      "review_sample_image": "data/demo/living_window/closed_side.png",
+      "detector": "reference_state",
+      "expected_state": "closed",
+      "detector_config": {
+        "references": {
+          "closed": [
+            "data/reference/living_window/closed_0.png",
+            "data/reference/living_window/closed_1.png",
+            "data/reference/living_window/closed_2.png"
+          ],
+          "open": [
+            "data/reference/living_window/open_0.png",
+            "data/reference/living_window/open_1.png",
+            "data/reference/living_window/open_2.png"
+          ]
+        },
+        "min_similarity": 0.45,
+        "min_margin": 0.12,
+        "review_below": 0.8
+      },
+      "scenario_images": {
+        "anomaly_review": {
+          "primary": "data/demo/living_window/ambiguous_front.png",
+          "review": "data/demo/living_window/open_side.png"
+        }
+      }
+    },
+    {
+      "point_id": "kitchen_lamp",
+      "room": "kitchen",
+      "target_type": "lamp",
+      "pose": {
+        "x": 10,
+        "y": 2,
+        "yaw": 0
+      },
+      "review_pose": {
+        "x": 9,
+        "y": 2,
+        "yaw": -0.3
+      },
+      "sample_image": "data/demo/kitchen_lamp/off_front.png",
+      "review_sample_image": "data/demo/kitchen_lamp/off_side.png",
+      "detector": "reference_state",
+      "expected_state": "off",
+      "detector_config": {
+        "references": {
+          "off": [
+            "data/reference/kitchen_lamp/off_0.png",
+            "data/reference/kitchen_lamp/off_1.png",
+            "data/reference/kitchen_lamp/off_2.png"
+          ],
+          "on": [
+            "data/reference/kitchen_lamp/on_0.png",
+            "data/reference/kitchen_lamp/on_1.png",
+            "data/reference/kitchen_lamp/on_2.png"
+          ]
+        },
+        "min_similarity": 0.45,
+        "min_margin": 0.025,
+        "review_below": 0.8
+      },
+      "scenario_images": {
+        "anomaly_review": {
+          "primary": "data/demo/kitchen_lamp/on_front.png",
+          "review": "data/demo/kitchen_lamp/on_side.png"
+        }
+      }
+    },
+    {
+      "point_id": "bedroom_door",
+      "room": "bedroom",
+      "target_type": "door",
+      "pose": {
+        "x": 10,
+        "y": 7,
+        "yaw": 0
+      },
+      "review_pose": {
+        "x": 8,
+        "y": 7,
+        "yaw": 0.2
+      },
+      "sample_image": "data/demo/bedroom_door/closed_front.png",
+      "review_sample_image": "data/demo/bedroom_door/closed_side.png",
+      "detector": "reference_state",
+      "expected_state": "closed",
+      "detector_config": {
+        "references": {
+          "closed": [
+            "data/reference/bedroom_door/closed_0.png",
+            "data/reference/bedroom_door/closed_1.png",
+            "data/reference/bedroom_door/closed_2.png"
+          ],
+          "open": [
+            "data/reference/bedroom_door/open_0.png",
+            "data/reference/bedroom_door/open_1.png",
+            "data/reference/bedroom_door/open_2.png"
+          ]
+        },
+        "min_similarity": 0.45,
+        "min_margin": 0.025,
+        "review_below": 0.8
+      }
+    }
+  ]
+}

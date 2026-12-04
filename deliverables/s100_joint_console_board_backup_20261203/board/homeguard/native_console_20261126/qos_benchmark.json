@@ -1,0 +1,64 @@
+{
+  "qos": "reliable + keep_last(1)",
+  "screen": "HDMI-1",
+  "platform": "wayland",
+  "modes": [
+    {
+      "mode": "preview",
+      "duration_s": 30.0,
+      "ros_receipt": {
+        "frames": 888,
+        "fps": 29.6,
+        "p95_gap_ms": 44.32,
+        "max_gap_ms": 52.1,
+        "gaps_over_100_ms": 0
+      },
+      "qt_draw": {
+        "frames": 888,
+        "fps": 29.6,
+        "p95_gap_ms": 48.29,
+        "max_gap_ms": 55.72,
+        "gaps_over_100_ms": 0
+      },
+      "observed_inference_outputs": 0
+    },
+    {
+      "mode": "face",
+      "duration_s": 30.0,
+      "ros_receipt": {
+        "frames": 888,
+        "fps": 29.6,
+        "p95_gap_ms": 45.32,
+        "max_gap_ms": 59.52,
+        "gaps_over_100_ms": 0
+      },
+      "qt_draw": {
+        "frames": 887,
+        "fps": 29.56,
+        "p95_gap_ms": 49.4,
+        "max_gap_ms": 59.2,
+        "gaps_over_100_ms": 0
+      },
+      "observed_inference_outputs": 177
+    },
+    {
+      "mode": "pose",
+      "duration_s": 30.01,
+      "ros_receipt": {
+        "frames": 889,
+        "fps": 29.62,
+        "p95_gap_ms": 45.76,
+        "max_gap_ms": 57.75,
+        "gaps_over_100_ms": 0
+      },
+      "qt_draw": {
+        "frames": 887,
+        "fps": 29.56,
+        "p95_gap_ms": 49.78,
+        "max_gap_ms": 62.78,
+        "gaps_over_100_ms": 0
+      },
+      "observed_inference_outputs": 178
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "scene_id": "gazebo_window_review_v3",
+  "points": [
+    {
+      "point_id": "living_window",
+      "room": "living_room",
+      "target_type": "window",
+      "pose": {
+        "x": -2.8,
+        "y": -2.2,
+        "yaw": 3.141592653589793
+      },
+      "sample_image": "unused_gazebo_camera",
+      "detector": "gazebo_window_geometry",
+      "expected_state": "closed",
+      "detector_config": {
+        "review_below": 0.8
+      },
+      "review_pose": {
+        "x": -3.0,
+        "y": -3.25,
+        "yaw": 2.63223885306632
+      }
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "date": "2026-11-18",
+  "entries": [
+    {
+      "name": "S300/S100共用接线图",
+      "path": "F:\\WHEELTEC\\1.WHEELTEC ROS机器人通用资料\\1.ROS机器人整体介绍\\2.ROS机器人电气连接介绍\\S300-S100 ROS机器人电气连接图.jpg",
+      "note": "已目视阅读；图中示例为Orin Nano 4G，不是RK3588配置证明",
+      "sha256": "6eadb562343e7acff337bc975050fcbac3ed874739e268d369841e239f502925"
+    },
+    {
+      "name": "车型与传感器入口",
+      "path": "F:\\WHEELTEC\\1.WHEELTEC ROS机器人通用资料\\7.ROS源码\\ROS2源码\\Humble源码\\Atlas_wheeltec_ros2_src_20260901\\src\\turn_on_wheeltec_robot\\config\\wheeltec_param.yaml",
+      "note": "支持S100_diff；当前默认仍为mini_mec，相机默认astra_pro，不能原样当赛事配置",
+      "sha256": "85c40c9504a324a0bbe21bde388c2098da5b052d174134dc7f26cb1dbb10607f"
+    },
+    {
+      "name": "车型TF参数",
+      "path": "F:\\WHEELTEC\\1.WHEELTEC ROS机器人通用资料\\7.ROS源码\\ROS2源码\\Humble源码\\Atlas_wheeltec_ros2_src_20260901\\src\\turn_on_wheeltec_robot\\config\\robot_model.yaml",
+      "note": "S100_diff段保存底座/IMU/雷达/相机变换，需按实物核对",
+      "sha256": "d6af59928e008e1701ac9b82f0e29c21ec165f03965582079ad7d647cc26c1a2"
+    },
+    {
+      "name": "S100 URDF",
+      "path": "F:\\WHEELTEC\\1.WHEELTEC ROS机器人通用资料\\7.ROS源码\\ROS2源码\\Humble源码\\Atlas_wheeltec_ros2_src_20260901\\src\\wheeltec_robot_urdf\\urdf\\S100_diff_robot.urdf",
+      "note": "camera、laser、左右驱动轮、recharge关节及模型引用",
+      "sha256": "5c3baa9dec6c3e1c6784f4ba4fc084b8d3db28b724eee6cac04ee4720a592054"
+    },
+    {
+      "name": "S100网格模型",
+      "path": "F:\\WHEELTEC\\1.WHEELTEC ROS机器人通用资料\\7.ROS源码\\ROS2源码\\Humble源码\\Atlas_wheeltec_ros2_src_20260901\\src\\wheeltec_robot_urdf\\meshes\\S100_diff_robot_meshes",
+      "note": "底座、左右轮、雷达、相机、回充部件STL",
+      "sha256": null
+    },
+    {
+      "name": "S100导航参数",
+      "path": "F:\\WHEELTEC\\1.WHEELTEC ROS机器人通用资料\\7.ROS源码\\ROS2源码\\Humble源码\\Atlas_wheeltec_ros2_src_20260901\\src\\wheeltec_robot_nav2\\param\\wheeltec_params\\param_S100_diff.yaml",
+      "note": "差速定位与MPPI DiffDrive导航参数；已核对主要项",
+      "sha256": "11860eb748dd749392bfcd186d3484fe2c704f54f4f5751839b8b26533d192b9"
+    },
+    {
+      "name": "模型加载入口",
+      "path": "F:\\WHEELTEC\\1.WHEELTEC ROS机器人通用资料\\7.ROS源码\\ROS2源码\\Humble源码\\Atlas_wheeltec_ros2_src_20260901\\src\\turn_on_wheeltec_robot\\launch\\robot_mode_description.launch.py",
+      "note": "按car_mode加载对应URDF及车型配置",
+      "sha256": "c7184c4e70600658a9933e70ad77679706c4e32b41ed169eac20ee258c6cd1ae"
+    },
+    {
+      "name": "底盘串口启动",
+      "path": "F:\\WHEELTEC\\1.WHEELTEC ROS机器人通用资料\\7.ROS源码\\ROS2源码\\Humble源码\\Atlas_wheeltec_ros2_src_20260901\\src\\turn_on_wheeltec_robot\\launch\\base_serial.launch.py",
+      "note": "通用底盘启动，串口波特率示例115200",
+      "sha256": "1728c5cad17fd957ccf565c1331f4cc1f7c62235c233d73e68e0d0698a21c89a"
+    },
+    {
+      "name": "回充车型配置",
+      "path": "F:\\WHEELTEC\\1.WHEELTEC ROS机器人通用资料\\7.ROS源码\\ROS2源码\\Humble源码\\Atlas_wheeltec_ros2_src_20260901\\src\\auto_recharge_ros2\\robot_info.yaml",
+      "note": "当前car_mode为S100_diff；存在例程不代表赛事实机已配回充装置",
+      "sha256": "47896fa9a806bb3a2897add599cac96a1d6f0a72cf0aad9d8fdb5d3c6976f515"
+    },
+    {
+      "name": "鲁班猫4资料",
+      "path": "F:\\WHEELTEC\\1.WHEELTEC ROS机器人通用资料\\9.ROS主控软硬件与镜像资料\\鲁班猫4",
+      "note": "含在线开发文档入口、烧录备份PDF、RKDevTool/驱动、屏幕相关替换文件；不是S100专用系统包",
+      "sha256": null
+    }
+  ],
+  "archives": [
+    {
+      "archive": "F:\\WHEELTEC\\1.WHEELTEC ROS机器人通用资料\\7.ROS源码\\ROS2源码\\Humble源码\\Atlas_wheeltec_ros2_src_20260901.zip",
+      "s100_entries": [
+        "src/wheeltec_robot_nav2/param/wheeltec_params/param_S100_diff.yaml",
+        "src/wheeltec_robot_nav2/param/wheeltec_params/param_S100_diff_backup.yaml",
+        "src/wheeltec_robot_nav2/param/wheeltec_demo_params/wheeltec_params[20260518backup]/param_S100_diff.yaml",
+        "src/wheeltec_robot_urdf/urdf/S100_diff_robot.urdf",
+        "src/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/",
+        "src/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/rf_wheel_link.STL",
+        "src/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/base_link.STL",
+        "src/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/laser.STL",
+        "src/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/recharge_link.STL",
+        "src/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/lf_wheel_link.STL",
+        "src/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/camera_link.STL"
+      ]
+    },
+    {
+      "archive": "F:\\WHEELTEC\\1.WHEELTEC ROS机器人通用资料\\7.ROS源码\\ROS2源码\\Humble源码\\Orin_autoware_data_20260903.zip",
+      "s100_entries": []
+    },
+    {
+      "archive": "F:\\WHEELTEC\\1.WHEELTEC ROS机器人通用资料\\7.ROS源码\\ROS2源码\\Humble源码\\Orin_autoware_src_20260903.zip",
+      "s100_entries": []
+    },
+    {
+      "archive": "F:\\WHEELTEC\\1.WHEELTEC ROS机器人通用资料\\7.ROS源码\\ROS2源码\\Humble源码\\Orin_wheeltec_ros2_src_20260903.zip",
+      "s100_entries": [
+        "JP6.2_wheeltec_ros2_src_20260903/wheeltec_robot_nav2/param/wheeltec_demo_params/wheeltec_params[20260518backup]/param_S100_diff.yaml",
+        "JP6.2_wheeltec_ros2_src_20260903/wheeltec_robot_nav2/param/wheeltec_params/param_S100_diff.yaml",
+        "JP6.2_wheeltec_ros2_src_20260903/wheeltec_robot_nav2/param/wheeltec_params/param_S100_diff_backup.yaml",
+        "JP6.2_wheeltec_ros2_src_20260903/wheeltec_robot_urdf/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/",
+        "JP6.2_wheeltec_ros2_src_20260903/wheeltec_robot_urdf/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/base_link.STL",
+        "JP6.2_wheeltec_ros2_src_20260903/wheeltec_robot_urdf/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/camera_link.STL",
+        "JP6.2_wheeltec_ros2_src_20260903/wheeltec_robot_urdf/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/laser.STL",
+        "JP6.2_wheeltec_ros2_src_20260903/wheeltec_robot_urdf/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/lf_wheel_link.STL",
+        "JP6.2_wheeltec_ros2_src_20260903/wheeltec_robot_urdf/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/recharge_link.STL",
+        "JP6.2_wheeltec_ros2_src_20260903/wheeltec_robot_urdf/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/rf_wheel_link.STL",
+        "JP6.2_wheeltec_ros2_src_20260903/wheeltec_robot_urdf/wheeltec_robot_urdf/urdf/S100_diff_robot.urdf"
+      ]
+    },
+    {
+      "archive": "F:\\WHEELTEC\\1.WHEELTEC ROS机器人通用资料\\7.ROS源码\\ROS2源码\\Humble源码\\Orin_wheeltec_stepper_arm_src_20260518.zip",
+      "s100_entries": []
+    },
+    {
+      "archive": "F:\\WHEELTEC\\1.WHEELTEC ROS机器人通用资料\\7.ROS源码\\ROS2源码\\Humble源码\\x3_src_250401.zip",
+      "s100_entries": [
+        "src/wheeltec_robot_urdf/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/",
+        "src/wheeltec_robot_urdf/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/base_link.STL",
+        "src/wheeltec_robot_urdf/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/laser.STL",
+        "src/wheeltec_robot_urdf/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/rf_wheel_link.STL",
+        "src/wheeltec_robot_urdf/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/camera_link.STL",
+        "src/wheeltec_robot_urdf/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/recharge_link.STL",
+        "src/wheeltec_robot_urdf/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/lf_wheel_link.STL",
+        "src/wheeltec_robot_urdf/wheeltec_robot_urdf/urdf/S100_diff_robot.urdf"
+      ]
+    },
+    {
+      "archive": "F:\\WHEELTEC\\1.WHEELTEC ROS机器人通用资料\\7.ROS源码\\ROS2源码\\Humble源码\\X5_wheeltec_ros2_src_20260903.zip",
+      "s100_entries": [
+        "src/wheeltec_robot_nav2/param/wheeltec_params/param_S100_diff_backup.yaml",
+        "src/wheeltec_robot_nav2/param/wheeltec_params/param_S100_diff.yaml",
+        "src/wheeltec_robot_nav2/param/wheeltec_demo_params/wheeltec_params[20260518backup]/param_S100_diff.yaml",
+        "src/wheeltec_robot_urdf/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/",
+        "src/wheeltec_robot_urdf/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/base_link.STL",
+        "src/wheeltec_robot_urdf/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/laser.STL",
+        "src/wheeltec_robot_urdf/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/lf_wheel_link.STL",
+        "src/wheeltec_robot_urdf/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/rf_wheel_link.STL",
+        "src/wheeltec_robot_urdf/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/recharge_link.STL",
+        "src/wheeltec_robot_urdf/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/camera_link.STL",
+        "src/wheeltec_robot_urdf/wheeltec_robot_urdf/urdf/S100_diff_robot.urdf"
+      ]
+    },
+    {
+      "archive": "F:\\WHEELTEC\\1.WHEELTEC ROS机器人通用资料\\7.ROS源码\\ROS2源码\\Humble源码\\X5_wheeltec_stepper_arm_src_20260612.zip",
+      "s100_entries": []
+    },
+    {
+      "archive": "F:\\WHEELTEC\\1.WHEELTEC ROS机器人通用资料\\7.ROS源码\\ROS2源码\\Humble源码\\X5_wheeltec_tros_src_20260612.zip",
+      "s100_entries": [
+        "src/mono_edgesam-develop/launch/s100/",
+        "src/mono_edgesam-develop/launch/s100/sam.launch.py",
+        "src/mono_edgesam-develop/launch/s100/sam_with_dosod.launch.py",
+        "src/mono_edgesam-develop/launch/s100/sam_with_dosod_no_setrocam.launch.py"
+      ]
+    },
+    {
+      "archive": "F:\\WHEELTEC\\1.WHEELTEC ROS机器人通用资料\\7.ROS源码\\ROS2源码\\Humble源码\\树5_wheeltec_ros2_src_20260903.zip",
+      "s100_entries": [
+        "src/wheeltec_robot_urdf/urdf/S100_diff_robot.urdf",
+        "src/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/",
+        "src/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/camera_link.STL",
+        "src/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/rf_wheel_link.STL",
+        "src/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/base_link.STL",
+        "src/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/lf_wheel_link.STL",
+        "src/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/laser.STL",
+        "src/wheeltec_robot_urdf/meshes/S100_diff_robot_meshes/recharge_link.STL",
+        "src/wheeltec_robot_nav2/param/wheeltec_params/param_S100_diff_backup.yaml",
+        "src/wheeltec_robot_nav2/param/wheeltec_params/param_S100_diff.yaml",
+        "src/wheeltec_robot_nav2/param/wheeltec_demo_params/wheeltec_params[20260518backup]/param_S100_diff.yaml"
+      ]
+    }
+  ],
+  "scope": "Read-only material/ZIP inventory; no hardware verification"
+}

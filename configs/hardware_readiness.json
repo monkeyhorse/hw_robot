@@ -1,0 +1,19 @@
+{
+  "scope": "Official robot integration pending; do not use this as a runtime connection config",
+  "official_manual": null,
+  "compute": {
+    "architecture": null,
+    "os": null,
+    "ram_gb": null
+  },
+  "interfaces": {
+    "chassis": null,
+    "lidar": null,
+    "rgb_depth_camera": null,
+    "gas_smoke": null,
+    "touchscreen": null,
+    "microphone_speaker": null
+  },
+  "verified_physical_stop": false,
+  "tested_on_official_hardware": false
+}

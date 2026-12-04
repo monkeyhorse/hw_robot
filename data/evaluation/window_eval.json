@@ -1,0 +1,54 @@
+{
+  "expected_state": "closed",
+  "detector_config": {
+    "references": {
+      "closed": [
+        "data/reference/living_window/closed_0.png",
+        "data/reference/living_window/closed_1.png",
+        "data/reference/living_window/closed_2.png"
+      ],
+      "open": [
+        "data/reference/living_window/open_0.png",
+        "data/reference/living_window/open_1.png",
+        "data/reference/living_window/open_2.png"
+      ]
+    },
+    "min_similarity": 0.45,
+    "min_margin": 0.12,
+    "review_below": 0.8
+  },
+  "entries": [
+    {
+      "image": "data/evaluation/images/living_window/closed_0.png",
+      "expected": "normal"
+    },
+    {
+      "image": "data/evaluation/images/living_window/closed_1.png",
+      "expected": "normal"
+    },
+    {
+      "image": "data/evaluation/images/living_window/closed_2.png",
+      "expected": "normal"
+    },
+    {
+      "image": "data/evaluation/images/living_window/closed_3.png",
+      "expected": "normal"
+    },
+    {
+      "image": "data/evaluation/images/living_window/open_0.png",
+      "expected": "open"
+    },
+    {
+      "image": "data/evaluation/images/living_window/open_1.png",
+      "expected": "open"
+    },
+    {
+      "image": "data/evaluation/images/living_window/open_2.png",
+      "expected": "open"
+    },
+    {
+      "image": "data/evaluation/images/living_window/open_3.png",
+      "expected": "open"
+    }
+  ]
+}

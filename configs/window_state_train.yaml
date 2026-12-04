@@ -1,0 +1,10 @@
+# Training-only Windows configuration. Data must be collected and labelled first.
+# Do not use test_images directly as both training and test data.
+path: E:/hw/soft/robot/data/window_state
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: window_open
+  1: window_closed
+  2: window_unobservable

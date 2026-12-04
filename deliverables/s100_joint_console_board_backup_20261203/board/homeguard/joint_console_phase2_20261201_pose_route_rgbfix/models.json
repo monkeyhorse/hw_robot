@@ -1,0 +1,14 @@
+{
+  "fire_smoke": {
+    "checkpoint": "runs/homeguard_fire_smoke_20261201/candidate/weights/best.pt",
+    "checkpoint_sha256": "b8545ae3ed13c49a5bae6983095834c997c6b2dfe32d8fb9ac46cb25bd48178b",
+    "task": "detect",
+    "size": 320,
+    "names": {
+      "0": "fire",
+      "1": "smoke"
+    },
+    "status": "offline_candidate",
+    "onnx_sha256": "0858db7f72df63ef754eeaaf86f229249ab3d9f9b75b9d57442b4c8b2789f801"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "scene_id": "gazebo_home_collection_v1",
+  "points": [
+    {
+      "point_id": "living_window",
+      "room": "living_room",
+      "target_type": "window",
+      "pose": {
+        "x": -3.6,
+        "y": -2.2,
+        "yaw": 3.141592653589793
+      },
+      "sample_image": "unused_gazebo_camera"
+    },
+    {
+      "point_id": "bedroom_window",
+      "room": "bedroom",
+      "target_type": "window",
+      "pose": {
+        "x": -2.6,
+        "y": 2.7,
+        "yaw": 1.5707963267948966
+      },
+      "sample_image": "unused_gazebo_camera"
+    },
+    {
+      "point_id": "kitchen_stove",
+      "room": "kitchen",
+      "target_type": "stove",
+      "pose": {
+        "x": 3,
+        "y": 2.5,
+        "yaw": 0
+      },
+      "sample_image": "unused_gazebo_camera"
+    }
+  ]
+}

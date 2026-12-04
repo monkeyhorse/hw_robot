@@ -1,0 +1,64 @@
+[
+  {
+    "selected": [
+      640,
+      480,
+      30
+    ],
+    "received_size": [
+      640,
+      480
+    ],
+    "seconds": 5.12,
+    "camera_fps": 29.69,
+    "display_fps": 29.69,
+    "sensor_size": [
+      640,
+      480
+    ],
+    "stream_revision": 0,
+    "crop_pixels_match_source": true
+  },
+  {
+    "selected": [
+      1280,
+      720,
+      30
+    ],
+    "received_size": [
+      1280,
+      720
+    ],
+    "seconds": 5.0,
+    "camera_fps": 6.4,
+    "display_fps": 6.4,
+    "mean_adjacent_row_difference": 4.74,
+    "sensor_size": [
+      1280,
+      1024
+    ],
+    "stream_revision": 1,
+    "crop_pixels_match_source": true
+  },
+  {
+    "selected": [
+      1280,
+      960,
+      30
+    ],
+    "received_size": [
+      1280,
+      960
+    ],
+    "seconds": 5.13,
+    "camera_fps": 6.44,
+    "display_fps": 6.44,
+    "mean_adjacent_row_difference": 4.51,
+    "sensor_size": [
+      1280,
+      1024
+    ],
+    "stream_revision": 1,
+    "crop_pixels_match_source": true
+  }
+]

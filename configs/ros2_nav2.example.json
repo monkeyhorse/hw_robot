@@ -1,0 +1,14 @@
+{
+  "action_name": "/navigate_to_pose",
+  "image_topic": "/camera/image_raw",
+  "cmd_vel_topic": "/cmd_vel",
+  "map_frame": "map",
+  "base_frame": "base_link",
+  "image_qos": "sensor_data",
+  "cmd_vel_qos_depth": 10,
+  "action_server_timeout": 10.0,
+  "navigation_timeout": 120.0,
+  "pose_timeout": 3.0,
+  "image_timeout": 10.0,
+  "cancel_timeout": 3.0
+}

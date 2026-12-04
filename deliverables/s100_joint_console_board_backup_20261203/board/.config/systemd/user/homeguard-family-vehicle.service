@@ -1,0 +1,9 @@
+[Unit]
+Description=HomeGuard family console vehicle bridge
+[Service]
+ExecStart=/bin/bash %h/.local/share/homeguard-family/run.sh
+Restart=on-failure
+RestartSec=4
+UMask=0077
+[Install]
+WantedBy=default.target

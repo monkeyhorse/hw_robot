@@ -1,0 +1,12 @@
+[
+  {
+    "file": "fall/gahyun_fall_yolov8n.pt",
+    "role": "2-class YOLOv8 detector (Fallen / Standing), 3.01M params",
+    "url": "https://huggingface.co/gahyunlee/yolov8-fallen-detect-model/resolve/main/best.pt",
+    "sha256": "d2242685f013a8f34de940b233a8cdb8ba1305d7fa6ec964be109fc14861667e",
+    "bytes": 6224931,
+    "classes": ["Fallen", "Standing"],
+    "license": "UNSPECIFIED by the uploader - verify before redistribution or submission use",
+    "scope": "Third-party public weights. Training data, camera conditions and split are unknown; treat as a comparison baseline, never as home fall accuracy."
+  }
+]

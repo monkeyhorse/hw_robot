@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=HOMEGUARD 联合控制台
+Exec=/home/wheeltec/homeguard/joint_console_phase2_20261201_multi_angle/open_phase2.sh
+Icon=camera-video
+Terminal=false
+Categories=Utility;

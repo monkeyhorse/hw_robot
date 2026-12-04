@@ -1,0 +1,3 @@
+# matplotlib / video packaging helpers, isolated from ROS system Python
+matplotlib>=3.8,<4
+imageio-ffmpeg>=0.5,<1

@@ -1,0 +1,180 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Sequence name="NavigateOneGoal">
+      <SetBlackboard output_key="forward_recovery_used" value="no" />
+      <RecoveryNode name="NavigateWithFinalBackUp" number_of_retries="1">
+        <RecoveryNode name="JetRoverNavigateRecovery" number_of_retries="3">
+          <Sequence name="TrackAndAlignCurrentGoal">
+            <SetBlackboard output_key="side_or_rear_turn_blocked" value="no" />
+            <S100ApproachAlign goal="{goal}" xy_tolerance="0.20" yaw_tolerance="0.25" yaw_speed="0.50" approach_cruise_speed="0.45" localization_recovery_requested="{terminal_localization_recovery_requested}" side_or_rear_turn_blocked="{side_or_rear_turn_blocked}">
+              <Fallback name="TrySafeForwardTracking">
+                <S100ReplanAfterObstacle name="ReplanAfterObstacle" goal="{goal}">
+                  <Sequence name="TrackNormally">
+                    <SetBlackboard output_key="first_goal_check" value="yes" />
+                    <SetBlackboard output_key="tracking_path_available" value="no" />
+                    <PipelineSequence name="KeepTrackingDuringReplan">
+                      <GoalUpdatedController name="StopTrackingOnGoalChange">
+                        <BlackboardCheckString value_A="{first_goal_check}" value_B="yes" return_on_mismatch="FAILURE">
+                          <SetBlackboard output_key="first_goal_check" value="no" />
+                        </BlackboardCheckString>
+                      </GoalUpdatedController>
+                      <RateController hz="1.0">
+                        <RecoveryNode name="RetryReplanWithActivePath" number_of_retries="1">
+                          <Sequence name="ComputeAndCommitPath">
+                            <ComputePathToPose goal="{goal}" path="{candidate_path}" planner_id="GridBased" />
+                            <SetBlackboard output_key="path" value="{candidate_path}" />
+                            <SetBlackboard output_key="tracking_path_available" value="yes" />
+                          </Sequence>
+                          <BlackboardCheckString value_A="{tracking_path_available}" value_B="yes" return_on_mismatch="FAILURE">
+                            <Delay name="AwaitNextCostmapUpdate" delay_msec="750">
+                              <AlwaysSuccess />
+                            </Delay>
+                          </BlackboardCheckString>
+                        </RecoveryNode>
+                      </RateController>
+                      <Sequence name="TrackNormallyFollowPathWithInitialAlignment">
+                        <S100ApproachAlign name="AlignBeforeTrackNormallyFollowPath" goal="{goal}" path="{path}" align_to_path="true" yaw_speed="0.25" yaw_tolerance="0.20" xy_tolerance="0.05" terminal_timeout="18.0" side_or_rear_turn_blocked="{side_or_rear_turn_blocked}">
+                          <AlwaysSuccess />
+                        </S100ApproachAlign>
+                        <FollowPath path="{path}" controller_id="FollowPath" name="TrackNormallyFollowPath" />
+                      </Sequence>
+                    </PipelineSequence>
+                  </Sequence>
+                </S100ReplanAfterObstacle>
+                <Sequence name="RetryWithForwardMPPIAfterBrake">
+                  <Delay delay_msec="1000">
+                    <AlwaysSuccess />
+                  </Delay>
+                  <Sequence name="RetryWithForwardMPPI">
+                    <SetBlackboard output_key="first_goal_check" value="yes" />
+                    <SetBlackboard output_key="tracking_path_available" value="no" />
+                    <PipelineSequence name="KeepTrackingDuringReplan">
+                      <GoalUpdatedController name="StopTrackingOnGoalChange">
+                        <BlackboardCheckString value_A="{first_goal_check}" value_B="yes" return_on_mismatch="FAILURE">
+                          <SetBlackboard output_key="first_goal_check" value="no" />
+                        </BlackboardCheckString>
+                      </GoalUpdatedController>
+                      <RateController hz="1.0">
+                        <RecoveryNode name="RetryReplanWithActivePath" number_of_retries="1">
+                          <Sequence name="ComputeAndCommitPath">
+                            <ComputePathToPose goal="{goal}" path="{candidate_path}" planner_id="GridBased" />
+                            <SetBlackboard output_key="path" value="{candidate_path}" />
+                            <SetBlackboard output_key="tracking_path_available" value="yes" />
+                          </Sequence>
+                          <BlackboardCheckString value_A="{tracking_path_available}" value_B="yes" return_on_mismatch="FAILURE">
+                            <Delay name="AwaitNextCostmapUpdate" delay_msec="750">
+                              <AlwaysSuccess />
+                            </Delay>
+                          </BlackboardCheckString>
+                        </RecoveryNode>
+                      </RateController>
+                      <Sequence name="RetryWithForwardMPPIFollowPathWithInitialAlignment">
+                        <S100ApproachAlign name="AlignBeforeRetryWithForwardMPPIFollowPath" goal="{goal}" path="{path}" align_to_path="true" yaw_speed="0.25" yaw_tolerance="0.20" xy_tolerance="0.05" terminal_timeout="18.0" side_or_rear_turn_blocked="{side_or_rear_turn_blocked}">
+                          <AlwaysSuccess />
+                        </S100ApproachAlign>
+                        <FollowPath path="{path}" controller_id="ForwardRecovery" name="RetryWithForwardMPPIFollowPath" />
+                      </Sequence>
+                    </PipelineSequence>
+                  </Sequence>
+                </Sequence>
+                <Sequence name="RetryWithWiderClearanceAfterBrake">
+                  <Delay delay_msec="1000">
+                    <AlwaysSuccess />
+                  </Delay>
+                  <Sequence name="RetryWithWiderClearance">
+                    <SetBlackboard output_key="first_goal_check" value="yes" />
+                    <SetBlackboard output_key="tracking_path_available" value="no" />
+                    <PipelineSequence name="KeepTrackingDuringReplan">
+                      <GoalUpdatedController name="StopTrackingOnGoalChange">
+                        <BlackboardCheckString value_A="{first_goal_check}" value_B="yes" return_on_mismatch="FAILURE">
+                          <SetBlackboard output_key="first_goal_check" value="no" />
+                        </BlackboardCheckString>
+                      </GoalUpdatedController>
+                      <RateController hz="1.0">
+                        <RecoveryNode name="RetryReplanWithActivePath" number_of_retries="1">
+                          <Sequence name="ComputeAndCommitPath">
+                            <ComputePathToPose goal="{goal}" path="{candidate_path}" planner_id="ClearanceGrid" />
+                            <SetBlackboard output_key="path" value="{candidate_path}" />
+                            <SetBlackboard output_key="tracking_path_available" value="yes" />
+                          </Sequence>
+                          <BlackboardCheckString value_A="{tracking_path_available}" value_B="yes" return_on_mismatch="FAILURE">
+                            <Delay name="AwaitNextCostmapUpdate" delay_msec="750">
+                              <AlwaysSuccess />
+                            </Delay>
+                          </BlackboardCheckString>
+                        </RecoveryNode>
+                      </RateController>
+                      <Sequence name="RetryWithWiderClearanceFollowPathWithInitialAlignment">
+                        <S100ApproachAlign name="AlignBeforeRetryWithWiderClearanceFollowPath" goal="{goal}" path="{path}" align_to_path="true" yaw_speed="0.25" yaw_tolerance="0.20" xy_tolerance="0.05" terminal_timeout="18.0" side_or_rear_turn_blocked="{side_or_rear_turn_blocked}">
+                          <AlwaysSuccess />
+                        </S100ApproachAlign>
+                        <FollowPath path="{path}" controller_id="ForwardRecovery" name="RetryWithWiderClearanceFollowPath" />
+                      </Sequence>
+                    </PipelineSequence>
+                  </Sequence>
+                </Sequence>
+              </Fallback>
+            </S100ApproachAlign>
+          </Sequence>
+          <ReactiveFallback name="RestartWhenGoalChanges">
+            <GoalUpdated />
+            <Fallback name="TryStraightThenOriginalRecovery">
+              <BlackboardCheckString value_A="{side_or_rear_turn_blocked}" value_B="yes" return_on_mismatch="FAILURE">
+                <S100ApproachAlign name="DriveStraightWhenTurnIsBlocked" goal="{goal}" recovery_forward="0.25" front_scan_topic="/scan" forward_recovery_used="{forward_recovery_used}">
+                  <AlwaysSuccess />
+                </S100ApproachAlign>
+              </BlackboardCheckString>
+              <Sequence name="RecoverCurrentGoal">
+                <ForceSuccess>
+                  <BlackboardCheckBool value_A="{terminal_localization_recovery_requested}" value_B="true" return_on_mismatch="FAILURE">
+                    <Sequence name="RecoverTerminalLocalization">
+                      <Fallback name="TryStationaryAmclUpdate">
+                        <ReinitializeGlobalLocalization name="RefreshAmclWhileStopped" service_name="/map1124_localization/request_nomotion_update" server_timeout="1000" />
+                        <AlwaysSuccess />
+                      </Fallback>
+                      <Delay name="WaitForAmclToSettle" delay_msec="1500">
+                        <AlwaysSuccess />
+                      </Delay>
+                    </Sequence>
+                  </BlackboardCheckBool>
+                </ForceSuccess>
+                <RoundRobin name="JetRoverRecoveryActions">
+                  <Sequence name="ClearAndRefreshCostmaps">
+                    <ClearEntireCostmap name="ClearLocalCostmap" service_name="/local_costmap/clear_entirely_local_costmap" />
+                    <ClearEntireCostmap name="ClearGlobalCostmap" service_name="/global_costmap/clear_entirely_global_costmap" />
+                    <Delay name="WaitForFreshCostmaps" delay_msec="1100">
+                      <AlwaysSuccess />
+                    </Delay>
+                  </Sequence>
+                  <S100ApproachAlign name="GuardedRecoverySpin" goal="{goal}" recovery_turn="0.35" yaw_tolerance="0.10" yaw_speed="0.18" xy_tolerance="0.05" terminal_timeout="8.0">
+                    <AlwaysSuccess />
+                  </S100ApproachAlign>
+                  <Delay name="WaitForRecovery" delay_msec="5000">
+                    <AlwaysSuccess />
+                  </Delay>
+                </RoundRobin>
+              </Sequence>
+            </Fallback>
+          </ReactiveFallback>
+        </RecoveryNode>
+        <ReactiveFallback name="RestartIfFinalRecoveryGoalChanges">
+          <GoalUpdated />
+          <Sequence name="BackUpWhenEitherPlannerHasNoPath">
+            <BlackboardCheckBool name="RequireUsableLocalization" value_A="{terminal_localization_recovery_requested}" value_B="false" return_on_mismatch="FAILURE">
+              <Fallback name="EitherPlannerConfirmsNoPath">
+                <S100PlannerNoPath name="FinalBackUpProbeGridBased" goal="{goal}" service_name="/planner_server/backup_probe/GridBased" server_timeout="6500" />
+                <S100PlannerNoPath name="FinalBackUpProbeClearanceGrid" goal="{goal}" service_name="/planner_server/backup_probe/ClearanceGrid" server_timeout="6500" />
+              </Fallback>
+            </BlackboardCheckBool>
+            <Sequence name="BackUpTestThenSettle">
+              <BackUp name="FinalBackUp20cm" backup_dist="0.20" backup_speed="0.10" time_allowance="8.0" />
+              <Delay name="WaitForReverseBrake" delay_msec="400">
+                <AlwaysSuccess />
+              </Delay>
+            </Sequence>
+          </Sequence>
+        </ReactiveFallback>
+      </RecoveryNode>
+    </Sequence>
+  </BehaviorTree>
+</root>

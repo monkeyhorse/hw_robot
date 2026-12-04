@@ -1,0 +1,12 @@
+{
+  "scene_id": "home_minimal_v1",
+  "points": [
+    {
+      "point_id": "entry_window",
+      "room": "entry",
+      "target_type": "window",
+      "pose": { "x": 1.0, "y": 2.0, "yaw": 0.0 },
+      "sample_image": "data/sample_images/entry_window.png"
+    }
+  ]
+}

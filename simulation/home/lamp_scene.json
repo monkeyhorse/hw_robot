@@ -1,0 +1,18 @@
+{
+  "scene_id": "gazebo_lamp_inspection_v3",
+  "points": [
+    {
+      "point_id": "hall_lamp",
+      "room": "hall",
+      "target_type": "lamp",
+      "pose": {
+        "x": 2.8,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "sample_image": "unused_gazebo_camera",
+      "detector": "gazebo_lamp_geometry",
+      "expected_state": "off"
+    }
+  ]
+}

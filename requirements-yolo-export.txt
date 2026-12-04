@@ -1,0 +1,5 @@
+# Dedicated export environment; deployment only needs requirements-yolo-runtime.txt.
+ultralytics==8.3.228
+onnx==1.19.1
+torch==2.8.0
+torchvision==0.23.0

@@ -1,0 +1,87 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+.pytest_cache/
+
+# Operator frontend build dependencies
+node_modules/
+operator_ui/web/dist/
+
+# Generated mission output
+runs/
+
+# Local research and scratch files
+work/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local workspace, backups, and vendor reference packages
+/.chart-data-*/
+/.template-preview/
+/tmp/
+/canmv-canmv_k230/
+/K230视觉模块/
+/Ultralytics/
+/已有实物硬件参考项目/
+/实际硬件平台资料/
+/结果图/
+/robot_migration_*/
+/window_fall_*/
+/test_images/
+/docs/cleanup_20261111/
+/*.docx
+/*.url
+/*.zip
+/*.zip.sha256
+
+# Keep the small synthetic inputs needed for the acceptance checks.
+/data/*
+!/data/demo/
+!/data/evaluation/
+!/data/reference/
+!/data/sample_images/
+!/data/public_samples/
+/data/public_samples/*
+!/data/public_samples/*manifest.json
+!/data/public_light_states/
+/data/public_light_states/*
+!/data/public_light_states/manifest.json
+*.pt
+*.onnx
+*.rknn
+*.kmodel
+*.safetensors
+*.tflite
+*.npz
+*.npy
+
+# Keep the saved S100 application sources and configurations.
+/deliverables/*
+!/deliverables/s100_joint_console_board_backup_20261203/
+!/deliverables/s100_rknn_20261123/
+/deliverables/s100_joint_console_board_backup_20261203/board/**/driver_build/
+/deliverables/s100_joint_console_board_backup_20261203/board/**/driver_install/
+/deliverables/s100_joint_console_board_backup_20261203/board/**/driver_src/
+/deliverables/s100_joint_console_board_backup_20261203/board/hec_extension_20261123/output/
+*.before-*
+*.log
+*.jsonl
+
+# Firmware build output and IDE state
+.metadata/
+/STM32/**/Debug/
+/STM32/**/Release/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12

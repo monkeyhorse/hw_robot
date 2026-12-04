@@ -1,0 +1,15 @@
+{
+  "verified_frames": 25,
+  "transport_size": [
+    1280,
+    1024
+  ],
+  "display_size": [
+    1280,
+    960
+  ],
+  "discarded_bottom_rows": 64,
+  "discarded_rows_all_black": true,
+  "all_valid_pixels_match": true,
+  "camera_fps": 6.51
+}

@@ -1,0 +1,255 @@
+{
+  "scope": "Synthetic Gazebo home; analytic occupancy map, not SLAM",
+  "spawn": {
+    "x": -3,
+    "y": -2,
+    "yaw": 0
+  },
+  "boxes": [
+    {
+      "name": "west_wall_lower",
+      "x": -5,
+      "y": -3.475,
+      "z": 1.2,
+      "width": 0.15,
+      "depth": 1.2,
+      "height": 2.4,
+      "color": ".83 .85 .88"
+    },
+    {
+      "name": "west_wall_upper",
+      "x": -5,
+      "y": 1.275,
+      "z": 1.2,
+      "width": 0.15,
+      "depth": 5.45,
+      "height": 2.4,
+      "color": ".83 .85 .88"
+    },
+    {
+      "name": "window_sill_wall",
+      "x": -5,
+      "y": -2.2,
+      "z": 0.1,
+      "width": 0.15,
+      "depth": 1.5,
+      "height": 0.2,
+      "color": ".83 .85 .88"
+    },
+    {
+      "name": "window_header_wall",
+      "x": -5,
+      "y": -2.2,
+      "z": 2,
+      "width": 0.15,
+      "depth": 1.5,
+      "height": 0.8,
+      "color": ".83 .85 .88"
+    },
+    {
+      "name": "east_wall",
+      "x": 5,
+      "y": 0,
+      "z": 1.2,
+      "width": 0.15,
+      "depth": 8.15,
+      "height": 2.4,
+      "color": ".83 .85 .88"
+    },
+    {
+      "name": "north_wall",
+      "x": 0,
+      "y": 4,
+      "z": 1.2,
+      "width": 10,
+      "depth": 0.15,
+      "height": 2.4,
+      "color": ".83 .85 .88"
+    },
+    {
+      "name": "south_wall_w",
+      "x": -2.25,
+      "y": -4,
+      "z": 1.2,
+      "width": 5.5,
+      "depth": 0.15,
+      "height": 2.4,
+      "color": ".83 .85 .88"
+    },
+    {
+      "name": "south_wall_e",
+      "x": 3.35,
+      "y": -4,
+      "z": 1.2,
+      "width": 3.3,
+      "depth": 0.15,
+      "height": 2.4,
+      "color": ".83 .85 .88"
+    },
+    {
+      "name": "centre_north",
+      "x": 0,
+      "y": 2.5,
+      "z": 1.2,
+      "width": 0.15,
+      "depth": 3,
+      "height": 2.4,
+      "color": ".83 .85 .88"
+    },
+    {
+      "name": "centre_south",
+      "x": 0,
+      "y": -2.5,
+      "z": 1.2,
+      "width": 0.15,
+      "depth": 3,
+      "height": 2.4,
+      "color": ".83 .85 .88"
+    },
+    {
+      "name": "bedroom_partition_w",
+      "x": -4.45,
+      "y": 1,
+      "z": 1.2,
+      "width": 1.1,
+      "depth": 0.15,
+      "height": 2.4,
+      "color": ".83 .85 .88"
+    },
+    {
+      "name": "bedroom_partition_e",
+      "x": -1.15,
+      "y": 1,
+      "z": 1.2,
+      "width": 2.3,
+      "depth": 0.15,
+      "height": 2.4,
+      "color": ".83 .85 .88"
+    },
+    {
+      "name": "kitchen_partition_w",
+      "x": 0.6,
+      "y": 1,
+      "z": 1.2,
+      "width": 1.2,
+      "depth": 0.15,
+      "height": 2.4,
+      "color": ".83 .85 .88"
+    },
+    {
+      "name": "kitchen_partition_e",
+      "x": 3.9,
+      "y": 1,
+      "z": 1.2,
+      "width": 2.2,
+      "depth": 0.15,
+      "height": 2.4,
+      "color": ".83 .85 .88"
+    },
+    {
+      "name": "sofa",
+      "x": -4,
+      "y": -0.3,
+      "z": 0.4,
+      "width": 1.4,
+      "depth": 0.8,
+      "height": 0.8,
+      "color": ".12 .32 .48"
+    },
+    {
+      "name": "sofa_back",
+      "x": -4,
+      "y": 0.02,
+      "z": 0.75,
+      "width": 1.4,
+      "depth": 0.18,
+      "height": 0.65,
+      "color": ".08 .23 .35"
+    },
+    {
+      "name": "bed",
+      "x": -4.1,
+      "y": 2.7,
+      "z": 0.3,
+      "width": 1.35,
+      "depth": 1.8,
+      "height": 0.6,
+      "color": ".68 .78 .87"
+    },
+    {
+      "name": "pillow",
+      "x": -4.1,
+      "y": 3.25,
+      "z": 0.65,
+      "width": 1,
+      "depth": 0.4,
+      "height": 0.15,
+      "color": ".96 .96 .94"
+    },
+    {
+      "name": "kitchen_counter",
+      "x": 4.25,
+      "y": 2.5,
+      "z": 0.45,
+      "width": 1.2,
+      "depth": 2.3,
+      "height": 0.9,
+      "color": ".70 .66 .52"
+    },
+    {
+      "name": "stove_top",
+      "x": 4.25,
+      "y": 2.5,
+      "z": 0.93,
+      "width": 1.15,
+      "depth": 1,
+      "height": 0.06,
+      "color": ".08 .09 .10"
+    },
+    {
+      "name": "dining_table",
+      "x": 2.8,
+      "y": -2.4,
+      "z": 0.4,
+      "width": 1.5,
+      "depth": 1.1,
+      "height": 0.8,
+      "color": ".60 .36 .16"
+    }
+  ],
+  "points": [
+    {
+      "point_id": "living_window",
+      "room": "living_room",
+      "target_type": "window",
+      "pose": {
+        "x": -3.6,
+        "y": -2.2,
+        "yaw": 3.141592653589793
+      },
+      "sample_image": "unused_gazebo_camera"
+    },
+    {
+      "point_id": "bedroom_window",
+      "room": "bedroom",
+      "target_type": "window",
+      "pose": {
+        "x": -2.6,
+        "y": 2.7,
+        "yaw": 1.5707963267948966
+      },
+      "sample_image": "unused_gazebo_camera"
+    },
+    {
+      "point_id": "kitchen_stove",
+      "room": "kitchen",
+      "target_type": "stove",
+      "pose": {
+        "x": 3,
+        "y": 2.5,
+        "yaw": 0
+      },
+      "sample_image": "unused_gazebo_camera"
+    }
+  ]
+}

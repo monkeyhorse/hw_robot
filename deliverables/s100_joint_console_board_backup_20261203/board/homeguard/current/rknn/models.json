@@ -1,0 +1,101 @@
+{
+  "door": {
+    "checkpoint": "data/augmented/captures_20261126_update/door/train/runs/yolov8n3/weights/best.pt",
+    "checkpoint_sha256": "f79f1b22ddf26339da4eae7a0d083e79563f797160199df9686c7a400d873d0f",
+    "task": "detect",
+    "size": 640,
+    "names": {
+      "0": "door_open",
+      "1": "door_closed"
+    },
+    "status": "board_verified",
+    "onnx_sha256": "5256fe5b244c45031f2ec376fe3020c0ebda83e61af975a77b76a0f6880fe813",
+    "onnx_exporter": "8.4.7"
+  },
+  "window_door": {
+    "checkpoint": "models/window_door_4class/yolov8n_4class_best.pt",
+    "checkpoint_sha256": "4dd44eddae0cc2713df431831cc5ee460a2639d804c6f090e611c9109a63bd93",
+    "task": "detect",
+    "size": 512,
+    "names": {
+      "0": "door_closed",
+      "1": "door_open",
+      "2": "window_closed",
+      "3": "window_open"
+    },
+    "status": "candidate",
+    "onnx_sha256": "bfaf81b1757b994189c55adc48341bd38b19a0488310aa0c0552ecd0bfc91e5f"
+  },
+  "person_pose": {
+    "checkpoint": "models/yolov8/yolov8n-pose.pt",
+    "checkpoint_sha256": "c6fa93dd1ee4a2c18c900a45c1d864a1c6f7aba75d84f91648a30b7fb641d212",
+    "task": "pose",
+    "size": 640,
+    "names": {
+      "0": "person"
+    },
+    "status": "pretrained_baseline",
+    "onnx_sha256": "4ad2e39d9b598a75390127604d7b023e8f550350ba10a630dd8149d4493feca3"
+  },
+  "window": {
+    "checkpoint": "data/augmented/captures_20261126_update/window/train/runs/yolov8n4/weights/best.pt",
+    "checkpoint_sha256": "663703524bd42f6fb62fcf7e036095de190a1281c56e604d2eef19da964cb132",
+    "task": "detect",
+    "size": 640,
+    "names": {
+      "0": "window_open",
+      "1": "window_closed"
+    },
+    "status": "converted",
+    "onnx_sha256": "ac3f6473c85d25e0948fb608642fc667f639ec8ed98b20d9b589cefff970de27",
+    "onnx_exporter": "8.4.7"
+  },
+  "door_mixed": {
+    "checkpoint": "runs/door_balanced_training/door_mix_500_p50_20261127_201003/weights/best.pt",
+    "checkpoint_sha256": "f2d00463a4aebeda498d166dc858ca6466960a3858669f6f7721e7a43d3a9a2d",
+    "task": "detect",
+    "size": 640,
+    "names": {
+      "0": "door_open",
+      "1": "door_closed"
+    },
+    "onnx_sha256": "073cbe1f473dbeed32677bc53bb65a108f1df5f688149a1e46c1d8e24b236f5f",
+    "onnx_exporter": "8.4.7"
+  },
+  "light": {
+    "checkpoint": "runs/lamp_detection_training/light_mixed_roboflow_300_p50_20261128_013929/weights/best.pt",
+    "checkpoint_sha256": "dafb7cdb11c46a05b07d96c5f289676e761988783504d26e709e7c68b256890e",
+    "task": "detect",
+    "size": 640,
+    "names": {
+      "0": "light_on",
+      "1": "light_off"
+    },
+    "status": "board_verified",
+    "onnx_sha256": "8987fcdd25c6b451e2ed8e7ec662d6e0ffe7152a384c4cb686e770f084e208f0",
+    "onnx_exporter": "8.4.7"
+  },
+  "door_mixed_web300": {
+    "checkpoint": "runs/door_balanced_training/door_mix_web300_500_p50_20261127_223754/weights/best.pt",
+    "checkpoint_sha256": "7835145b0568ed41979b807e13e85972ac8efe176f1c9c5ad66f38a5d3dad331",
+    "task": "detect",
+    "size": 640,
+    "names": {
+      "0": "door_open",
+      "1": "door_closed"
+    },
+    "onnx_sha256": "5f8201f4539b38e30a0522c9fe757d1ecab3ddf31d5e01432ff97879cd468619",
+    "onnx_exporter": "8.4.7"
+  },
+  "window_v8m": {
+    "checkpoint": "runs/window_v8_sizes_20261129/m/formal/weights/best.pt",
+    "checkpoint_sha256": "20652cafe6bca11c1c5f3c36d7fb433a125ed86943aa5d489f63d4cacb36b413",
+    "task": "detect",
+    "size": 640,
+    "names": {
+      "0": "window_open",
+      "1": "window_closed"
+    },
+    "onnx_sha256": "fe63acfcf2e9533ce28526dd53be56ec83d76b73ed250be7ae01c5955309d63a"
+  }
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astra 相机拍照</title>
+<style>
+  body { background:#101317; color:#f1f5f9; font:16px system-ui,sans-serif; margin:24px }
+  main { max-width:860px; margin:auto }
+  img { display:block; width:100%; aspect-ratio:4/3; object-fit:contain; background:#000 }
+  form { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin-top:14px }
+  label { display:grid; gap:4px }
+  input { padding:8px; font:inherit }
+  button { padding:10px 24px; font:inherit; cursor:pointer }
+  #result { overflow-wrap:anywhere }
+</style>
+<main>
+  <h1>Astra 相机拍照</h1>
+  <img id="video" alt="Astra S 实时彩色画面">
+  <form id="settings">
+    <label>板端保存目录 <input id="output" required placeholder="~/captures"></label>
+    <label>文件名前缀 <input id="prefix" required maxlength="64" placeholder="窗户"></label>
+    <button id="capture" type="submit">拍照</button>
+  </form>
+  <p id="result" role="status">正在连接相机</p>
+</main>
+<script>
+const video = document.querySelector('#video');
+const button = document.querySelector('#capture');
+const output = document.querySelector('#output');
+const prefix = document.querySelector('#prefix');
+fetch('/api/capture-settings').then(response => response.json()).then(defaults => {
+  if (!output.value) output.value = localStorage.getItem('astra.capture.output') ?? defaults.output;
+  if (!prefix.value) prefix.value = localStorage.getItem('astra.capture.prefix') ?? defaults.prefix;
+}).catch(() => {});
+const result = document.querySelector('#result');
+let retry;
+function connect() {
+  if (!document.hidden && !video.hasAttribute('src')) video.src = '/video.mjpg';
+}
+video.addEventListener('load', () => {
+  if (result.textContent === '正在连接相机') result.textContent = '可拍照';
+});
+video.addEventListener('error', () => {
+  video.removeAttribute('src');
+  clearTimeout(retry);
+  retry = setTimeout(connect, 1200);
+});
+document.addEventListener('visibilitychange', () => {
+  clearTimeout(retry);
+  if (document.hidden) video.removeAttribute('src');
+  else connect();
+});
+document.querySelector('#settings').addEventListener('submit', async event => {
+  event.preventDefault();
+  button.disabled = true;
+  result.textContent = '正在保存…';
+  try {
+    const response = await fetch('/api/capture', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({output: output.value, prefix: prefix.value})
+    });
+    const data = await response.json();
+    if (response.ok) {
+      result.textContent = '已保存：' + data.path;
+      localStorage.setItem('astra.capture.output', output.value);
+      localStorage.setItem('astra.capture.prefix', prefix.value);
+    } else {
+      result.textContent = data.error;
+    }
+  } catch {
+    result.textContent = '无法连接板端，请检查拍照服务是否运行。';
+  } finally {
+    button.disabled = false;
+  }
+});
+connect();
+</script>

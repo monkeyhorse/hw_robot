@@ -1,0 +1,27 @@
+{
+  "repository": "https://github.com/opencv/opencv_zoo",
+  "commit": "48b10fa505aeb51fbd127fc60a5c660040e823b7",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "path": "models/person_detection_mediapipe/demo.py",
+      "sha256": "798c00655d29386ef3ada160bf7301e25042a044486e1bf81ef006fc6549e334"
+    },
+    {
+      "path": "models/person_detection_mediapipe/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "models/person_detection_mediapipe/mp_persondet.py",
+      "sha256": "e530a8ebc3c218376d5dd1c13aa8ed39a850fac4dbcd6928144746b33477b9c7"
+    },
+    {
+      "path": "models/pose_estimation_mediapipe/LICENSE",
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    {
+      "path": "models/pose_estimation_mediapipe/mp_pose.py",
+      "sha256": "7e1953d1fb848c64fd3b44277e615e273e7fb2f325f7633eb9c1e32948d45e67"
+    }
+  ]
+}

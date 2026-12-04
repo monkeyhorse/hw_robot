@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "scope": "Pretrained object/person/keypoints implementation; household states and identities not trained",
+  "profiles": {
+    "edge": {"label": "轻量算力", "detector": "yolov8n.onnx", "pose": "yolov8n-pose.onnx", "object_interval_s": 1.0, "pose_interval_s": 0.2},
+    "enhanced": {"label": "较高算力", "detector": "yolov8s.onnx", "pose": "yolov8s-pose.onnx", "object_interval_s": 0.2, "pose_interval_s": 0.1}
+  },
+  "pending": ["home_state_weights", "face_landmarks_detector", "identity_embeddings", "validated_temporal_fall_detection", "target_accelerator_validation"]
+}

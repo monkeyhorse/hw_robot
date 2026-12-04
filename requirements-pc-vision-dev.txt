@@ -1,0 +1,3 @@
+-r requirements-pc-vision.txt
+# Fixed validation environment uses FastAPI 0.162 / Starlette's httpx2 TestClient.
+httpx2==2.16.0

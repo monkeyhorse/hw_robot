@@ -1,0 +1,24 @@
+[
+  {
+    "id": "public_bulb_off",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Gluehlampe_01_KMJ.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gluehlampe_01_KMJ.jpg",
+    "author": "KMJ",
+    "license": "CC BY-SA 3.0 / GFDL as described on source page",
+    "visible_label": "off",
+    "file": "data/public_samples/public_bulb_off.jpg",
+    "sha256": "f0edcced73a9c054f0b8a12dabfd9dcc7438e71b39928a1841241fbdd5c34540",
+    "scope": "Independent public visible-glow probe, different bulbs; not same-object power validation"
+  },
+  {
+    "id": "public_bulb_on",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Light_bulb_filament.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Light_bulb_filament.jpg",
+    "author": "GerifalteDelSabana",
+    "license": "CC BY-SA 4.0",
+    "visible_label": "on",
+    "file": "data/public_samples/public_bulb_on.jpg",
+    "sha256": "7876a6568dfbbfce49052f8060d5cebfbe728d3b39cf3fe316f7e7a5df7d651d",
+    "scope": "Independent public visible-glow probe, different bulbs; not same-object power validation"
+  }
+]

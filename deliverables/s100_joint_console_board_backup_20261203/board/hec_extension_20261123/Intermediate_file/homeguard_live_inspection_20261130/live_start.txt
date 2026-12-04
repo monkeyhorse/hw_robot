@@ -1,0 +1,7 @@
+Running as unit: homeguard-live-velocity.service
+Running as unit: homeguard-live-localization.service
+Wheel odometry and calibrated IMU are active in EKF with fresh fused output.
+AMCL pose and current map-to-odometry transform are available.
+Running as unit: homeguard-live-navigation.service
+HOMEGUARD_LIVE_READY (0.1297448590346192, 0.026008794956960596, -0.3007796158335968)
+Running as unit: homeguard-joint-console-phase2.service

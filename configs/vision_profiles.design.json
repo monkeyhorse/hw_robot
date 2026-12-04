@@ -1,0 +1,63 @@
+{
+  "schema": "vision-profile-design-v1",
+  "runtime_compatible": false,
+  "status": "DESIGN_ONLY_NOT_TRAINED_OR_DEPLOYED",
+  "baseline_family": "YOLOv8",
+  "hardware_details_confirmed": false,
+  "profiles": {
+    "P1": {
+      "label": "轻量／部署优先",
+      "home_detector": "yolov8n",
+      "human_pose": "yolov8n-pose",
+      "state_strategy": [
+        "direct_state_detection_candidate",
+        "yolov8n-cls_roi_candidate"
+      ],
+      "segmentation": "not_required_by_default",
+      "face_detector": "custom_yolov8_face_candidate",
+      "face_recognizer": "separate_embedding_model_tbd",
+      "temporal": "rules_baseline",
+      "precision": "target_runtime_validated_tbd"
+    },
+    "P2": {
+      "label": "均衡",
+      "home_detector": "yolov8s",
+      "human_pose": "yolov8s-pose",
+      "state_strategy": "per_target_roi_classification",
+      "segmentation": "on_demand_candidate",
+      "face_detector": "custom_yolov8_face_landmarks_candidate",
+      "face_recognizer": "separate_embedding_model_tbd",
+      "temporal": "rules_vs_lightweight_sequence_model",
+      "precision": "fp16_vs_calibrated_int8_if_supported"
+    },
+    "P3": {
+      "label": "增强",
+      "home_detector": [
+        "yolov8s",
+        "yolov8m"
+      ],
+      "human_pose": [
+        "yolov8s-pose",
+        "yolov8m-pose"
+      ],
+      "state_strategy": "roi_classification_plus_geometry_when_justified",
+      "segmentation": [
+        "yolov8n-seg",
+        "yolov8s-seg"
+      ],
+      "face_detector": "custom_yolov8_face_landmarks_candidate",
+      "face_recognizer": "separate_embedding_model_tbd",
+      "temporal": "sequence_model_plus_depth_and_semantic_regions",
+      "precision": "fp16_or_validated_mixed_precision",
+      "optional_vlm": "event_triggered_only"
+    }
+  },
+  "required_across_profiles": [
+    "explicit_unknown_and_health_states",
+    "source_timestamps",
+    "calibrated_depth_when_available",
+    "independent_gas_sensor_or_alarm_interface",
+    "model_and_threshold_versioning"
+  ],
+  "selection": "Choose per task by target-hardware end-to-end effect, latency and sustained load; no TOPS-only or FPS-only selection"
+}

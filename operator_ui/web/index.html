@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HOMEGUARD · 家庭巡检控制台</title></head><body>
+<div id="root">正在加载巡检控制台……</div>
+<div id="boot-error" hidden style="position:fixed;inset:20px;z-index:99999;padding:30px;background:#fff4ed;color:#723b24;font:16px/1.8 sans-serif"><h2>控制台显示发生错误</h2><p id="boot-error-text"></p><p>后台任务可能仍在运行。</p><button onclick="location.reload()">重新加载</button> <button onclick="window.cancelOperatorTask()">取消当前任务</button></div>
+<span style="position:fixed;right:8px;bottom:3px;font:10px sans-serif;color:#6d8078;z-index:10000">UI 20261031-r11</span>
+<script>
+if(location.protocol==='file:'){
+var root=document.getElementById('root');root.style.cssText='font:18px/1.8 sans-serif;max-width:800px;margin:50px auto;padding:24px';
+root.textContent='这是前端源码文件，不能直接双击运行。请打开 Ubuntu 上已部署的巡检控制台：';
+var access=document.createElement('a');access.href='http://192.168.75.128:8000/';access.textContent='http://192.168.75.128:8000/';access.style.display='block';root.appendChild(access);
+}
+window.cancelOperatorTask=async function(){try{var s=await(await fetch('/api/state')).json();if(s.current&&!s.current.ended){await fetch('/api/tasks/'+encodeURIComponent(s.current.id)+'/cancel',{method:'POST'});alert('取消请求已提交，请等待停止结果。')}else alert('当前没有运行中的任务。')}catch(e){alert('控制服务未响应，请检查 Ubuntu。')}};
+window.reportOperatorError=function(error){if(location.protocol==='file:')return;var message=String(error&&error.message||error);var box=document.getElementById('boot-error');box.hidden=false;document.getElementById('boot-error-text').textContent=message;fetch('/api/client-errors',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({build:'20261031-r11',message:message,stack:String(error&&error.stack||'').slice(0,8000),agent:navigator.userAgent})}).catch(function(){})};
+window.addEventListener('error',function(e){window.reportOperatorError(e.error||e.message||'页面资源加载失败')});
+window.addEventListener('unhandledrejection',function(e){window.reportOperatorError(e.reason)});
+</script><script type="module" src="/src/main.tsx"></script></body></html>

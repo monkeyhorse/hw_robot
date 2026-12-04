@@ -1,0 +1,1 @@
+HOMEGUARD_STARTUP_READY 雷达、里程计、局部代价地图和摄像头已有数据。

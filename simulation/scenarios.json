@@ -1,0 +1,85 @@
+{
+  "scope": "Gazebo synthetic scenarios; not real-world accuracy",
+  "executable": [
+    {
+      "id": "global_patrol",
+      "label": "按预设全局巡检",
+      "description": "保持已应用的家庭状态；扩展预设含 10 个检查项",
+      "detector": "窗户／灯具相机规则 + 其余场景虚拟观测"
+    },
+    {
+      "id": "home_collection",
+      "label": "三房间巡检采集",
+      "description": "客厅 → 卧室 → 厨房，导航与相机证据",
+      "detector": "未启用检测"
+    },
+    {
+      "id": "window_closed",
+      "label": "窗户关闭 · 正常对照",
+      "description": "关闭窗扇，机器人导航观察并判断",
+      "detector": "颜色与几何规则基线"
+    },
+    {
+      "id": "window_open",
+      "label": "窗户打开 · 异常检查",
+      "description": "打开窗扇，机器人导航观察并告警",
+      "detector": "颜色与几何规则基线"
+    },
+    {
+      "id": "window_review",
+      "label": "窗户遮挡 · 主动复核",
+      "description": "固定遮挡首次视角，移动到备用观察位复核",
+      "detector": "颜色与几何规则基线"
+    },
+    {
+      "id": "lamp_off",
+      "label": "灯具关闭 · 正常对照",
+      "description": "地灯关闭，导航观察可见工作状态",
+      "detector": "灯具可见状态规则基线"
+    },
+    {
+      "id": "lamp_on",
+      "label": "灯具未关 · 异常检查",
+      "description": "地灯开启且策略要求关闭，导航观察并告警",
+      "detector": "灯具可见状态规则基线"
+    }
+  ],
+  "coverage": [
+    {
+      "id": "doors_windows",
+      "label": "门窗未关",
+      "status": "仿真流程验收通过",
+      "detail": "开闭、遮挡换位复核与允许开启策略通过；规则／模型反馈，不代表真实视觉"
+    },
+    {
+      "id": "appliances",
+      "label": "电器未关",
+      "status": "仿真流程验收通过",
+      "detail": "灯具与厨房电器正常／异常对照通过；非真实功率测量"
+    },
+    {
+      "id": "gas_smoke",
+      "label": "燃气／烟雾",
+      "status": "仿真流程验收通过",
+      "detail": "正常、报警、失联与蒸汽均覆盖，停止及未检查清单通过；非物理扩散或真实测量"
+    },
+    {
+      "id": "obstacles",
+      "label": "地面障碍",
+      "status": "仿真流程验收通过",
+      "detail": "无／有障碍巡检通过；另有历史移动障碍成功及全堵不可达受控证据，非硬件安全保证"
+    },
+    {
+      "id": "intrusion",
+      "label": "陌生人员进入",
+      "status": "仿真流程验收通过",
+      "detail": "无人、模拟授权与身份未知反馈通过；真实人脸及连续进入识别在电脑阶段另验"
+    },
+    {
+      "id": "vulnerable",
+      "label": "老人儿童异常",
+      "status": "仿真流程验收通过",
+      "detail": "站立、床上休息、持续地面状态及儿童区域通过；不是视觉跌倒或年龄识别"
+    }
+  ]
+}

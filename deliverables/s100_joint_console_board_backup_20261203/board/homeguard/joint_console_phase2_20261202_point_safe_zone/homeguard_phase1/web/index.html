@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10191b">
+  <title>HOMEGUARD 联合控制台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/console.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-content">
+      <div class="identity"><span class="brand">HOMEGUARD</span><h1>联合控制台</h1></div>
+      <nav class="views" aria-label="浏览模式">
+        <button type="button" id="show-dashboard" aria-current="page">日常巡检</button>
+        <button type="button" id="show-mirror">远程操作</button>
+      </nav>
+      <p id="connection" class="status" role="status" data-tone="waiting">正在连接车机</p>
+    </div>
+  </header>
+
+  <main>
+    <div id="dashboard" class="dashboard">
+      <section class="panel camera" aria-labelledby="camera-title">
+        <div class="panel-heading">
+          <div><h2 id="camera-title">实时摄像头</h2><p id="camera-meta" class="muted">等待相机状态</p></div>
+          <button type="button" id="camera-toggle">暂停视频</button>
+        </div>
+        <div class="camera-stage">
+          <img id="camera-image" alt="车机实时摄像头画面" draggable="false" hidden>
+          <p id="camera-waiting" role="status">等待车机相机</p>
+        </div>
+      </section>
+
+      <section class="panel mission" aria-labelledby="mission-title">
+        <div class="panel-heading"><h2 id="mission-title">巡检任务</h2><p id="mission-status" class="status" data-tone="waiting">等待状态</p></div>
+        <div class="panel-body">
+          <p id="mission-message" class="muted">正在同步车机巡检状态。</p>
+          <p id="mission-queue" class="muted" hidden></p>
+          <div class="mission-actions">
+            <select id="plan-picker" aria-label="当前地图的巡检方案" disabled></select>
+            <button type="button" id="plan-load" disabled>载入方案</button>
+            <button type="button" id="plan-save" disabled>保存新方案…</button>
+          </div>
+          <div class="mission-actions">
+            <label>返航方式 <select id="plan-return"><option value="direct">直接回停车位</option><option value="waypoints">按去程途径点倒序返程</option></select></label>
+            <button type="button" id="plan-update" disabled>更新方案</button>
+          </div>
+          <p id="plan-notice" class="notice" role="status"></p>
+          <ol id="mission-events" class="events" aria-label="最近巡检事件"></ol>
+          <form id="mission-form">
+            <label class="scene-confirm"><input id="mission-confirm" type="checkbox"> 我已确认现场安全，可监督停车</label>
+            <div class="mission-actions">
+              <button type="submit" id="mission-start" class="primary" disabled>开始巡检</button>
+              <button type="button" id="mission-cancel" class="danger" disabled>取消巡检</button>
+            </div>
+            <p id="mission-notice" class="notice" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel points" aria-labelledby="points-title">
+        <div class="panel-heading"><h2 id="points-title">巡检点</h2><p id="point-count" class="muted"></p></div>
+        <div class="panel-body">
+          <p id="points-empty" class="muted">等待当前地图的巡检点。</p>
+          <ol id="point-list" class="item-list" aria-label="当前地图的巡检点"></ol>
+        </div>
+      </section>
+
+      <section class="panel reports" aria-labelledby="reports-title">
+        <div class="panel-heading"><h2 id="reports-title">最近巡检报告</h2></div>
+        <div class="panel-body">
+          <p id="reports-empty" class="muted">正在同步报告。</p>
+          <ul id="report-list" class="item-list"></ul>
+        </div>
+      </section>
+    </div>
+
+    <section id="mirror" class="panel mirror" aria-labelledby="mirror-title" hidden>
+      <div class="panel-heading">
+        <div><h2 id="mirror-title">板端窗口镜像</h2><p id="view-name" class="muted">低帧率远程操作</p></div>
+        <div class="toolbar">
+          <button type="button" id="mapping" hidden>查看建图 RViz</button>
+          <button type="button" id="wake" hidden>恢复板端窗口</button>
+          <button type="button" id="expand">全屏</button>
+        </div>
+      </div>
+      <div class="panel-body mirror-body">
+        <nav id="tabs" aria-label="板端功能"></nav>
+        <div id="screen" class="screen">
+          <p id="waiting" role="status">等待板端画面</p>
+          <img id="frame" alt="板端联合控制台操作画面" tabindex="0" draggable="false" hidden>
+        </div>
+        <form id="typing" class="typing">
+          <label for="text-entry">输入到板端</label>
+          <input id="text-entry" name="text" maxlength="512" placeholder="先点选镜像中的输入框，再在这里输入" autocomplete="off">
+          <button type="submit">发送</button>
+        </form>
+        <div id="drive" aria-label="建图遥控" hidden>
+          <label><input id="drive-confirm" type="checkbox"> 我在现场，可监督停车</label>
+          <button type="button" data-direction="forward" disabled>按住前进</button>
+          <button type="button" data-direction="left" disabled>按住左转</button>
+          <button type="button" data-direction="right" disabled>按住右转</button>
+          <button type="button" data-direction="reverse" disabled>按住后退</button>
+        </div>
+        <p id="notice" class="notice" role="status"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

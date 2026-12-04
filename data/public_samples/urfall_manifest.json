@@ -1,0 +1,25 @@
+{
+  "dataset": "UR Fall Detection Dataset",
+  "authors": "Kwolek and Kepski",
+  "dataset_page": "https://fenix.ur.edu.pl/~mkepski/ds/uf.html",
+  "rows": [
+    {
+      "id": "fall-01-cam0",
+      "file": "data/public_samples/fall-01-cam0.mp4",
+      "source": "https://fenix.ur.edu.pl/~mkepski/ds/data/fall-01-cam0.mp4",
+      "sha256": "5fcb77e5b5a35d73ab8cda856ea58bd9e6acd7552e16fc6d22a623556bee76bc",
+      "bytes": 1299104,
+      "license": "CC BY-NC-SA 4.0; source requests Kwolek & Kepski 2014 citation",
+      "scope": "One controlled research sequence, not home fall accuracy"
+    },
+    {
+      "id": "adl-01-cam0",
+      "file": "data/public_samples/adl-01-cam0.mp4",
+      "source": "https://fenix.ur.edu.pl/~mkepski/ds/data/adl-01-cam0.mp4",
+      "sha256": "b7b0220c8081a9a8b284174f55b7ca56e5bf9a525af1bfda0ae29c73d06016f8",
+      "bytes": 1194846,
+      "license": "CC BY-NC-SA 4.0; source requests Kwolek & Kepski 2014 citation",
+      "scope": "One controlled research sequence, not home fall accuracy"
+    }
+  ]
+}

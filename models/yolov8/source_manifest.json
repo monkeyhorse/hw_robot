@@ -1,0 +1,34 @@
+[
+  {
+    "file": "yolov8n.pt",
+    "url": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n.pt",
+    "bytes": 6549796,
+    "sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "source": "Ultralytics official release v8.3.0",
+    "scope": "COCO pretrained; not custom home-state, face-identity or fall weights"
+  },
+  {
+    "file": "yolov8s.pt",
+    "url": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8s.pt",
+    "bytes": 22588772,
+    "sha256": "1f47a78bf100391c2a140b7ac73a1caae18c32779be7d310658112f7ac9aa78a",
+    "source": "Ultralytics official release v8.3.0",
+    "scope": "COCO pretrained; not custom home-state, face-identity or fall weights"
+  },
+  {
+    "file": "yolov8n-pose.pt",
+    "url": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n-pose.pt",
+    "bytes": 6832633,
+    "sha256": "c6fa93dd1ee4a2c18c900a45c1d864a1c6f7aba75d84f91648a30b7fb641d212",
+    "source": "Ultralytics official release v8.3.0",
+    "scope": "COCO pretrained; not custom home-state, face-identity or fall weights"
+  },
+  {
+    "file": "yolov8s-pose.pt",
+    "url": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8s-pose.pt",
+    "bytes": 23513657,
+    "sha256": "234314cd8baf62616791aceb9ea6ad5c19f26cf6c0d8f3a1bfce1e23b186cfb3",
+    "source": "Ultralytics official release v8.3.0",
+    "scope": "COCO pretrained; not custom home-state, face-identity or fall weights"
+  }
+]

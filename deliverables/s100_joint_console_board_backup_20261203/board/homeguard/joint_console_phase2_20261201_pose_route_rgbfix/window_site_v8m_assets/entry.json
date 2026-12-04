@@ -1,0 +1,13 @@
+{
+  "window_site_v8m": {
+    "checkpoint": "data/window_3070_1130_实拍_人气猫_v8m/yolov8m/weights/best.pt",
+    "checkpoint_sha256": "165927e1feef4cc577ee9ffb4984d9f57925798d12fc57c8593b5997ecf53d8f",
+    "task": "detect",
+    "size": 640,
+    "names": {
+      "0": "window_open",
+      "1": "window_closed"
+    },
+    "onnx_sha256": "baf708ca304f4796023669d79c60e16b202f637f2f466710b6b4466076ebe71b"
+  }
+}

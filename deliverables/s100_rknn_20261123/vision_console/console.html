@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOMEGUARD 视觉控制台</title>
+<style>
+  :root { color-scheme: dark; font: 16px Inter, system-ui, sans-serif; color: #eef5f3; background: #111b20; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { width: min(calc(100% - 40px), 1120px); margin: 40px auto; }
+  h1 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin: 0 0 22px; }
+  .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 245px; gap: 18px; align-items: start; }
+  .viewer, .controls { background: #17262d; border: 1px solid #304249; border-radius: 12px; overflow: hidden; }
+  #picture { position: relative; background: #0a1115; aspect-ratio: 4 / 3; }
+  #video { height: 100%; width: 100%; object-fit: contain; display: block; }
+  #overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #status { display: block; margin: 0; padding: 12px 15px; color: #c3d2d0; min-height: 44px; }
+  #status.alert { background: #632528; color: #fff1e8; font-weight: 650; }
+  .controls { padding: 15px; }
+  h2 { font-size: 1rem; margin: 0 0 12px; }
+  #modes { display: grid; gap: 7px; }
+  button, input, select { font: inherit; border: 1px solid #476169; background: #1d323a; color: inherit; border-radius: 7px; padding: 9px 11px; }
+  button { cursor: pointer; }
+  #modes button { text-align: left; }
+  button[aria-pressed="true"], #snap { color: #0d2422; border-color: #81e2ca; background: #81e2ca; font-weight: 650; }
+  button:disabled, select:disabled { opacity: .6; cursor: wait; }
+  label { display: block; margin: 8px 0 4px; }
+  input, select { width: 100%; min-width: 0; }
+  #confidence-controls .percent { display: flex; align-items: center; gap: 5px; }
+  #confidence-controls input { width: 3.1rem; padding: 7px 5px; text-align: center; appearance: textfield; }
+  #confidence-controls input::-webkit-inner-spin-button,
+  #confidence-controls input::-webkit-outer-spin-button { appearance: none; }
+  #confidence-controls button { min-width: 34px; padding: 7px 6px; }
+  form { margin-top: 15px; border-top: 1px solid #3b5056; padding-top: 8px; }
+  #snap { margin-top: 12px; width: 100%; }
+  #message { color: #bde9dc; overflow-wrap: anywhere; margin-bottom: 0; }
+  #message:empty { display: none; }
+  @media (max-width: 720px) {
+    main { margin: 22px auto; width: calc(100% - 24px); }
+    .workspace { grid-template-columns: 1fr; }
+    #modes { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+<main>
+  <h1>HOMEGUARD 视觉控制台</h1>
+  <div class="workspace">
+    <section class="viewer" aria-label="相机实时画面">
+      <div id="picture">
+        <img id="video" alt="Astra 实时画面">
+        <canvas id="overlay" aria-hidden="true"></canvas>
+      </div>
+      <p id="status" role="status">正在连接板端…</p>
+    </section>
+    <section class="controls">
+      <h2>选择功能</h2>
+      <label for="resolution">相机分辨率</label>
+      <select id="resolution" disabled>
+        <option value="640x480">640×480</option>
+        <option value="1280x720">1280×720 · 裁切</option>
+        <option value="1280x960">1280×960 · 全幅</option>
+      </select>
+      <div id="modes">
+        <button type="button" data-mode="preview" aria-pressed="false">相机实时画面</button>
+        <button type="button" data-mode="face" aria-pressed="false">人脸检测</button>
+        <button type="button" data-mode="pose" aria-pressed="false">姿态检测</button>
+        <button type="button" data-mode="door" aria-pressed="false">门检测</button>
+        <button type="button" data-mode="window" aria-pressed="false">窗户检测</button>
+        <button type="button" data-mode="window_door" aria-pressed="false">门窗检测</button>
+        <button type="button" data-mode="light" aria-pressed="false">灯具检测</button>
+        <button type="button" data-mode="photo" aria-pressed="false">拍照</button>
+      </div>
+      <div id="door-controls" hidden>
+        <label for="door-model">门检测模型</label>
+        <select id="door-model"></select>
+      </div>
+      <div id="window-controls" hidden>
+        <label for="window-model">窗户检测模型</label>
+        <select id="window-model"></select>
+      </div>
+      <div id="confidence-controls" hidden>
+        <div data-confidence="detection" hidden></div>
+        <div data-confidence="keypoints" hidden></div>
+        <div data-confidence="posture" hidden></div>
+        <template id="confidence-row">
+          <label></label>
+          <div class="percent">
+            <button type="button" data-step="-1">−</button>
+            <input type="number" min="1" max="99" step="1" required><span aria-hidden="true">%</span>
+            <button type="button" data-step="1">+</button>
+          </div>
+        </template>
+      </div>
+      <form id="capture" hidden>
+        <label for="output">板端保存目录</label>
+        <input id="output" required>
+        <label for="prefix">文件名前缀</label>
+        <input id="prefix" required maxlength="64" value="photo">
+        <button id="snap" type="submit">拍照</button>
+      </form>
+      <p id="message" role="status"></p>
+    </section>
+  </div>
+</main>
+<script>
+  const video = document.getElementById('video');
+  const resolution = document.getElementById('resolution');
+  const canvas = document.getElementById('overlay');
+  const ctx = canvas.getContext('2d');
+  const modeButtons = [...document.querySelectorAll('#modes button')];
+  const statusLine = document.getElementById('status');
+  const doorControls = document.getElementById('door-controls');
+  const doorModel = document.getElementById('door-model');
+  const windowControls = document.getElementById('window-controls');
+  const windowModel = document.getElementById('window-model');
+  const confidenceControls = document.getElementById('confidence-controls');
+  const confidenceRows = [...confidenceControls.querySelectorAll('[data-confidence]')];
+  const confidenceRowTemplate = document.getElementById('confidence-row');
+  for (const row of confidenceRows) {
+    row.append(confidenceRowTemplate.content.cloneNode(true));
+    const input = row.querySelector('input');
+    input.id = 'confidence-' + row.dataset.confidence;
+    row.querySelector('label').htmlFor = input.id;
+  }
+  const confidenceFields = [...confidenceControls.querySelectorAll('input, button')];
+  const capture = document.getElementById('capture');
+  const output = document.getElementById('output');
+  const prefix = document.getElementById('prefix');
+  const snap = document.getElementById('snap');
+  const message = document.getElementById('message');
+  const labels = {door_open: '门开', door_closed: '门关', window_open: '窗开', window_closed: '窗关',
+    light_on: '亮灯', light_off: '熄灯', person: '人体', face: '人脸'};
+  const lightBoxColors = {light_on: '#ffdc62', light_off: '#76bfff'};
+  const faceLabels = {unmatched: '未匹配登记人员', gallery_empty: '登记库为空', face_small: '脸太小 · 待确认',
+                      face_blurred: '画面模糊 · 待确认', checking: '正在比对'};
+  const poseLabels = {fall_candidate: '疑似跌倒', lying_candidate: '疑似倒地 · 持续横躺',
+                      upright: '直立', horizontal: '横躺 · 观察中', unclear: '姿态待确认'};
+  const skeleton = [[0,1],[0,2],[1,3],[2,4],[5,6],[5,7],[7,9],[6,8],[8,10],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16]];
+  let timer;
+  let switching = false;
+  let version = 0;
+  let capturing = false;
+  let loadedSelection;
+
+  async function request(path, data) {
+    const options = {cache: 'no-store', signal: AbortSignal.timeout(9000)};
+    if (data) Object.assign(options, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)});
+    const response = await fetch(path, options);
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || '操作失败');
+    return result;
+  }
+
+  function draw(detections, keypointConfidence) {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    const pixelRatio = window.devicePixelRatio || 1;
+    if (canvas.width !== Math.round(width * pixelRatio) || canvas.height !== Math.round(height * pixelRatio)) {
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+    }
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    if (!video.naturalWidth || !width || !height) return;
+    const scale = Math.min(width / video.naturalWidth, height / video.naturalHeight);
+    const imageWidth = video.naturalWidth * scale;
+    const imageHeight = video.naturalHeight * scale;
+    const x = value => (width - imageWidth) / 2 + value * imageWidth;
+    const y = value => (height - imageHeight) / 2 + value * imageHeight;
+    ctx.font = '600 14px system-ui';
+    ctx.textBaseline = 'middle';
+    ctx.lineWidth = 2;
+    for (const entry of detections) {
+      const [left, top, right, bottom] = entry.box;
+      const alert = entry.fall === 'fall_candidate' || entry.fall === 'lying_candidate';
+      const defaultTint = entry.label.endsWith('_open') ? '#ffbc69' : '#81e2ca';
+      const tint = alert ? '#ff8f8f' : (lightBoxColors[entry.label] ?? defaultTint);
+      ctx.strokeStyle = tint;
+      ctx.strokeRect(x(left), y(top), x(right) - x(left), y(bottom) - y(top));
+      if (entry.keypoints) {
+        for (const [a, b] of skeleton) {
+          const p = entry.keypoints[a], q = entry.keypoints[b];
+          if (p[2] < keypointConfidence || q[2] < keypointConfidence) continue;
+          ctx.beginPath();
+          ctx.moveTo(x(p[0]), y(p[1]));
+          ctx.lineTo(x(q[0]), y(q[1]));
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#eef5f3';
+        for (const p of entry.keypoints) {
+          if (p[2] < keypointConfidence) continue;
+          ctx.beginPath();
+          ctx.arc(x(p[0]), y(p[1]), 2.8, 0, 2 * Math.PI);
+          ctx.fill();
+        }
+      }
+      const title = entry.identity === 'registered' ? '已登记 · ' + entry.name :
+        (faceLabels[entry.identity] || poseLabels[entry.fall] || labels[entry.label] || entry.label);
+      const text = title + ' ' + Math.round(entry.confidence * 100) + '%';
+      const titleX = Math.max(0, x(left));
+      const titleY = Math.max(0, y(top));
+      ctx.fillStyle = tint;
+      ctx.fillRect(titleX, titleY, ctx.measureText(text).width + 12, 22);
+      ctx.fillStyle = '#0d2422';
+      ctx.fillText(text, titleX + 6, titleY + 11);
+    }
+  }
+
+  function render(state) {
+    const camera = state.resolution;
+    const cameraSwitching = !camera.ready && !camera.external;
+    if (camera.profile) resolution.value = camera.profile;
+    resolution.disabled = switching || !camera.ready;
+    video.style.visibility = cameraSwitching ? 'hidden' : '';
+    loadedSelection = {mode: state.mode, door_model: state.door_model, window_model: state.window_model};
+    for (const button of modeButtons) button.setAttribute('aria-pressed', String(state.mode === button.dataset.mode));
+    capture.hidden = state.mode !== 'photo';
+    doorControls.hidden = state.mode !== 'door';
+    if (!doorModel.options.length) {
+      for (const [value, label] of Object.entries(state.door_models)) doorModel.add(new Option(label, value));
+    }
+    if (state.door_model) doorModel.value = state.door_model;
+    windowControls.hidden = state.mode !== 'window';
+    if (!windowModel.options.length) {
+      for (const [value, label] of Object.entries(state.window_models)) windowModel.add(new Option(label, value));
+    }
+    if (state.window_model) windowModel.value = state.window_model;
+    confidenceControls.hidden = !Object.keys(state.confidence).length;
+    for (const row of confidenceRows) {
+      const control = state.confidence[row.dataset.confidence];
+      const input = row.querySelector('input');
+      row.hidden = !control;
+      if (!control) continue;
+      row.firstElementChild.textContent = control.label;
+      row.querySelector('[data-step="-1"]').setAttribute('aria-label', '降低' + control.label + '一个百分点');
+      row.querySelector('[data-step="1"]').setAttribute('aria-label', '提高' + control.label + '一个百分点');
+      input.setAttribute('aria-label', control.label);
+      if (switching || document.activeElement !== input) input.value = control.value;
+    }
+    draw(state.fresh && !cameraSwitching ? state.detections : [], state.keypoint_confidence);
+    let detail;
+    const alert = state.fresh && state.fall_alert;
+    statusLine.classList.toggle('alert', Boolean(alert));
+    if (camera.notice) detail = camera.notice;
+    else if (cameraSwitching && camera.profile) detail = '正在切换至 ' + resolution.selectedOptions[0].text;
+    else if (!state.video_fresh) detail = '正在等待 Astra 画面';
+    else if (!state.model_loaded) detail = '相机在线 · 推理已关闭';
+    else if (state.error) detail = state.error;
+    else if (!state.fresh) detail = '相机在线 · 等待检测结果';
+    else {
+      const count = state.detections.length ? '检出 ' + state.detections.length + ' 个目标' : '当前未检出目标';
+      const prefix = alert ? '疑似跌倒或持续横躺，请复核 · ' :
+        state.mode === 'face' ? '登记库 ' + state.registered_members + ' 人 · ' : '';
+      detail = prefix + count + ' · ' + state.backend.toUpperCase() + ' · ' + state.total_ms + ' ms';
+    }
+    if (state.door_model) detail = state.door_models[state.door_model] + ' · ' + detail;
+    if (state.window_model) detail = state.window_models[state.window_model] + ' · ' + detail;
+    if (camera.external) detail = '相机由其他程序管理 · ' + detail;
+    if (statusLine.textContent !== detail) statusLine.textContent = detail;
+  }
+
+  async function poll() {
+    if (document.hidden || switching) return;
+    const stamp = version;
+    try {
+      const state = await request('/api/state');
+      if (stamp === version && !document.hidden) render(state);
+    } catch {
+      if (stamp === version) {
+        draw([]);
+        statusLine.textContent = '正在重新连接板端';
+      }
+    }
+    if (stamp === version && !document.hidden) timer = setTimeout(poll, 180);
+  }
+
+  async function updateState(path, data, pendingMessage) {
+    if (switching) return;
+    switching = true;
+    version += 1;
+    clearTimeout(timer);
+    draw([]);
+    statusLine.classList.remove('alert');
+    message.textContent = '';
+    modeButtons.forEach(item => item.disabled = true);
+    resolution.disabled = true;
+    doorModel.disabled = windowModel.disabled = true;
+    confidenceFields.forEach(field => field.disabled = true);
+    statusLine.textContent = pendingMessage;
+    try {
+      render(await request(path, data));
+    } catch (error) {
+      message.textContent = error.message;
+    } finally {
+      switching = false;
+      modeButtons.forEach(item => item.disabled = false);
+      doorModel.disabled = windowModel.disabled = false;
+      confidenceFields.forEach(field => field.disabled = false);
+      poll();
+    }
+  }
+
+  resolution.addEventListener('change', () => {
+    updateState('/api/resolution', {profile: resolution.value},
+                '正在切换至 ' + resolution.selectedOptions[0].text);
+  });
+  for (const button of modeButtons) button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    updateState('/api/mode', {mode: button.dataset.mode}, '正在切换到' + button.textContent);
+  });
+  windowModel.addEventListener('change', () => {
+    updateState('/api/mode', {mode: 'window', window_model: windowModel.value},
+                '正在切换到' + windowModel.selectedOptions[0].text);
+  });
+  doorModel.addEventListener('change', () => {
+    updateState('/api/mode', {mode: 'door', door_model: doorModel.value},
+                '正在切换到' + doorModel.selectedOptions[0].text);
+  });
+  for (const row of confidenceRows) {
+    const input = row.querySelector('input');
+    function applyConfidence() {
+      if (!loadedSelection || !input.reportValidity()) return;
+      updateState('/api/confidence', {...loadedSelection, key: row.dataset.confidence, value: input.valueAsNumber},
+                  '正在应用置信度');
+    }
+    input.addEventListener('change', applyConfidence);
+    for (const button of row.querySelectorAll('button')) {
+      button.addEventListener('pointerdown', event => {
+        if (document.activeElement === input) event.preventDefault();
+      });
+      button.addEventListener('click', () => {
+        if (switching || !input.reportValidity()) return;
+        const previous = input.valueAsNumber;
+        if (button.dataset.step === '-1') input.stepDown();
+        else input.stepUp();
+        if (input.valueAsNumber !== previous) applyConfidence();
+      });
+    }
+  }
+
+  capture.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (capturing) return;
+    capturing = true;
+    snap.disabled = true;
+    const settings = {output: output.value, prefix: prefix.value};
+    try {
+      const result = await request('/api/capture', settings);
+      message.textContent = '已保存 ' + result.path;
+      try { localStorage.setItem('homeguard-capture', JSON.stringify(settings)); } catch {}
+    } catch (error) {
+      message.textContent = error.message;
+    } finally {
+      capturing = false;
+      snap.disabled = false;
+    }
+  });
+
+  request('/api/capture-settings').then(defaults => {
+    let settings = defaults;
+    try { settings = JSON.parse(localStorage.getItem('homeguard-capture')) || defaults; } catch {}
+    if (!output.value) output.value = settings.output;
+    if (prefix.value === 'photo') prefix.value = settings.prefix;
+  }).catch(() => {});
+
+  function visibilityChanged() {
+    version += 1;
+    clearTimeout(timer);
+    if (document.hidden) {
+      video.removeAttribute('src');
+      draw([]);
+    } else {
+      video.src = '/video.mjpg';
+      poll();
+    }
+  }
+  document.addEventListener('visibilitychange', visibilityChanged);
+  visibilityChanged();
+</script>
+</html>

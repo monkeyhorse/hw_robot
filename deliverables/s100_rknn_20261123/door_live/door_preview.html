@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>门状态检测</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #10161c; color: #f0f4f6; font: 16px Inter, system-ui, sans-serif; }
+  main { width: min(100% - 32px, 900px); margin: 36px auto; }
+  h1 { margin: 0 0 16px; font-size: 26px; }
+  #view { position: relative; overflow: hidden; background: #080c10; border: 1px solid #34414c; border-radius: 12px; }
+  #video { width: 100%; display: block; min-height: 160px; }
+  #boxes { position: absolute; inset: 0; pointer-events: none; }
+  .box { position: absolute; border: 2px solid var(--color); border-radius: 3px; }
+  .box span { position: absolute; left: 0; top: 0; white-space: nowrap; background: var(--color);
+              color: #121820; padding: 3px 6px; font-weight: 700; font-size: 14px; }
+  #status { margin: 12px 0 0; color: #c0cbd2; }
+</style>
+<main>
+  <h1>门状态检测</h1>
+  <div id="view">
+    <img id="video" alt="Astra 实时画面">
+    <div id="boxes" aria-hidden="true"></div>
+  </div>
+  <p id="status" role="status">正在连接相机…</p>
+</main>
+<script>
+  const video = document.getElementById('video');
+  const boxes = document.getElementById('boxes');
+  const status = document.getElementById('status');
+  let generation = 0;
+  let timer;
+
+  function show(result) {
+    boxes.replaceChildren();
+    if (!result.video_fresh) return '正在等待 Astra 图像';
+    if (result.error) return '门模型推理失败';
+    if (!result.fresh) return '正在等待检测结果';
+    for (const item of result.detections) {
+      const [left, top, right, bottom] = item.box;
+      const box = document.createElement('div');
+      box.className = 'box';
+      box.style.left = left * 100 + '%';
+      box.style.top = top * 100 + '%';
+      box.style.width = (right - left) * 100 + '%';
+      box.style.height = (bottom - top) * 100 + '%';
+      const open = item.label === 'door_open';
+      box.style.setProperty('--color', open ? '#ffc06c' : '#78e6c0');
+      const label = document.createElement('span');
+      label.textContent = (open ? '门开' : '门关') + ' ' + Math.round(item.confidence * 100) + '%';
+      box.append(label);
+      boxes.append(box);
+    }
+    return result.detections.length ? '已检测到 ' + result.detections.length + ' 扇门' : '当前未检出门';
+  }
+
+  async function poll(id) {
+    try {
+      const response = await fetch('/api/doors', {cache: 'no-store', signal: AbortSignal.timeout(1600)});
+      if (!response.ok) throw new Error(response.status);
+      const result = await response.json();
+      if (id === generation) {
+        const message = show(result);
+        if (status.textContent !== message) status.textContent = message;
+      }
+    } catch {
+      if (id === generation) {
+        boxes.replaceChildren();
+        status.textContent = '正在重新连接检测服务';
+      }
+    }
+    if (id === generation) timer = setTimeout(() => poll(id), 160);
+  }
+
+  function visibilityChanged() {
+    generation += 1;
+    clearTimeout(timer);
+    if (document.hidden) {
+      video.removeAttribute('src');
+      boxes.replaceChildren();
+    } else {
+      video.src = '/video.mjpg';
+      poll(generation);
+    }
+  }
+  document.addEventListener('visibilitychange', visibilityChanged);
+  visibilityChanged();
+</script>
+</html>

@@ -1,0 +1,12 @@
+[
+  {
+    "file": "david1.jpg",
+    "source": "https://raw.githubusercontent.com/opencv/opencv_extra/4.10.0/testdata/cv/face/david1.jpg",
+    "sha256": "378293e79d6802032c9f3596d2a70ab41ea3f52fc6c8b2f8ef5971541f9b32b4"
+  },
+  {
+    "file": "david2.jpg",
+    "source": "https://raw.githubusercontent.com/opencv/opencv_extra/4.10.0/testdata/cv/face/david2.jpg",
+    "sha256": "b39930fb7d57f4a14edc55d94ba1a002e9bffe323315b0423c223f7321a4e3cc"
+  }
+]

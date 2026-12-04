@@ -1,0 +1,139 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: nav2_rviz_plugins/Navigation 2
+    Name: Navigation 2
+Visualization Manager:
+  Class: ""
+  Enabled: true
+  Global Options:
+    Background Color: 40; 44; 48
+    Fixed Frame: map
+    Frame Rate: 20
+  Displays:
+    - Class: rviz_default_plugins/Map
+      Name: Saved map
+      Enabled: true
+      Value: true
+      Alpha: 0.76
+      Color Scheme: map
+      Draw Behind: true
+      Topic:
+        Value: /map1124_preview/map
+        Depth: 5
+        History Policy: Keep Last
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+      Update Topic:
+        Value: /map1124_preview/map_updates
+    - Class: rviz_default_plugins/LaserScan
+      Name: N10P scan
+      Enabled: true
+      Value: true
+      Color: 255; 80; 40
+      Color Transformer: FlatColor
+      Position Transformer: XYZ
+      Style: Points
+      Size (Pixels): 3
+      Decay Time: 0
+      Topic:
+        Value: /scan
+        Depth: 5
+        History Policy: Keep Last
+        Durability Policy: Volatile
+        Reliability Policy: Best Effort
+    - Class: rviz_default_plugins/RobotModel
+      Name: S100 RobotModel
+      Enabled: true
+      Value: true
+      Visual Enabled: true
+      Collision Enabled: false
+      Description Source: Topic
+      Description Topic:
+        Value: /map1124_model/robot_description
+        Depth: 5
+        History Policy: Keep Last
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Value: true
+      Frames:
+        All Enabled: false
+        map:
+          Value: true
+        odom_combined:
+          Value: true
+        base_footprint:
+          Value: true
+        laser:
+          Value: true
+      Marker Scale: 0.35
+      Show Arrows: true
+      Show Axes: true
+      Show Names: false
+    - Class: rviz_default_plugins/Path
+      Name: Active path
+      Enabled: true
+      Value: true
+      Color: 255; 145; 60
+      Line Style: Billboards
+      Line Width: 0.025
+      Topic:
+        Value: /plan
+        Durability Policy: Volatile
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Path
+      Name: History retreat preview
+      Enabled: true
+      Value: true
+      Color: 60; 210; 255
+      Line Style: Billboards
+      Line Width: 0.035
+      Topic:
+        Value: /s100_patrol/history_retreat_preview
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Map
+      Name: Global Costmap
+      Enabled: true
+      Value: true
+      Alpha: 0.34
+      Color Scheme: costmap
+      Topic:
+        Value: /global_costmap/costmap
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+      Update Topic:
+        Value: /global_costmap/costmap_updates
+    - Class: rviz_default_plugins/Map
+      Name: Local Costmap
+      Enabled: true
+      Value: true
+      Alpha: 0.34
+      Color Scheme: costmap
+      Topic:
+        Value: /local_costmap/costmap
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+      Update Topic:
+        Value: /local_costmap/costmap_updates
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: nav2_rviz_plugins/GoalTool
+    - Class: rviz_default_plugins/SetInitialPose
+      Topic:
+        Value: /map1124_localization/initialpose
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Target Frame: map
+      Scale: 85
+      X: 0.9
+      Y: 0.2
+      Angle: 0
+Window Geometry:
+  Width: 1380
+  Height: 900

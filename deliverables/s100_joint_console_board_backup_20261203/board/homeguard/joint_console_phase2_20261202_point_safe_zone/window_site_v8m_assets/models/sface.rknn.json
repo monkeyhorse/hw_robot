@@ -1,0 +1,9 @@
+{
+  "platform": "rk3588",
+  "toolkit2": "2.3.2",
+  "quantized": false,
+  "input": "NHWC RGB 112x112 float32, 0\u2013255",
+  "embedding_size": 128,
+  "onnx_sha256": "0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79",
+  "rknn_sha256": "c0a35260167c7d6b20d74cfe19b553a71f1b02bb7028555af6462cbc4c75a102"
+}

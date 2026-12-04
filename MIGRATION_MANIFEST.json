@@ -1,0 +1,1299 @@
+{
+  "project": "robot",
+  "created_at": "2026-10-30T09:12:24+08:00",
+  "file_count": 258,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 180,
+      "sha256": "9ff4fffc6646602ad2093640175082ed92d6cb6a67bea8f31a3d39eb122b7876"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 1619,
+      "sha256": "2206b67c65ca9ad6650c621bd09d066cbf0686991791091c065d07000e933e2b"
+    },
+    {
+      "path": "configs/scene_home.json",
+      "bytes": 266,
+      "sha256": "4c3e184b1013b222457c1b645da718acf3f72e1cd578c069d246a7625f4934b1"
+    },
+    {
+      "path": "configs/scene_home_demo.json",
+      "bytes": 4198,
+      "sha256": "1ef830d8c5074d1922053a069076000878bc5739c942bacfb7621037219cbab9"
+    },
+    {
+      "path": "data/demo/bedroom_door/closed_front.png",
+      "bytes": 239538,
+      "sha256": "9fcc30e5a9b2acaba7eb344689f316d1c6c5daa6d16a9eb25b7493da0efd4901"
+    },
+    {
+      "path": "data/demo/bedroom_door/closed_side.png",
+      "bytes": 239494,
+      "sha256": "b60f539fe8e7cdef824fad29158755bf40fef5f40cecb156f96a9321032e47ab"
+    },
+    {
+      "path": "data/demo/bedroom_door/open_front.png",
+      "bytes": 241803,
+      "sha256": "879b34227cb056d7427ae5263fa42f3e64f79854cc8adfe0f6262491f5da0972"
+    },
+    {
+      "path": "data/demo/bedroom_door/open_side.png",
+      "bytes": 241690,
+      "sha256": "84e1b71ad127f1e412992809d20355f82fb3c1ae600c2be04900b039882970d2"
+    },
+    {
+      "path": "data/demo/kitchen_lamp/off_front.png",
+      "bytes": 235185,
+      "sha256": "b788bbec8e8c161cc5d65212cf485e1db1d9c9cef1e5f094f6bb21e82765f453"
+    },
+    {
+      "path": "data/demo/kitchen_lamp/off_side.png",
+      "bytes": 235211,
+      "sha256": "cbc552e40ac04eb321aa6836904d908e7e473d51b58bca72d561857b781dd0f6"
+    },
+    {
+      "path": "data/demo/kitchen_lamp/on_front.png",
+      "bytes": 235554,
+      "sha256": "4db3feb968390c18784986543d19df61e1ae9bd6979a70983fc663afabee0673"
+    },
+    {
+      "path": "data/demo/kitchen_lamp/on_side.png",
+      "bytes": 235506,
+      "sha256": "757e008e8431d68bd052829629a1fd9e25645de5ec8f679621493236c0d10469"
+    },
+    {
+      "path": "data/demo/living_window/ambiguous_front.png",
+      "bytes": 245195,
+      "sha256": "61afbf97836e3a133f4f1118d09bf206f035e348bf8fa6aaa23ed0354de94608"
+    },
+    {
+      "path": "data/demo/living_window/closed_front.png",
+      "bytes": 239318,
+      "sha256": "7dab53b8e28cec8cfc3c6e3e5be2b6e0747c8e2ea7e7802875173e21ceb28c56"
+    },
+    {
+      "path": "data/demo/living_window/closed_side.png",
+      "bytes": 239215,
+      "sha256": "2da4a4455e2b58a13b03e8e1fdcf7b038ac6e41d9ddd581662dd46c3fc0d62b8"
+    },
+    {
+      "path": "data/demo/living_window/open_front.png",
+      "bytes": 242705,
+      "sha256": "fbc51a04122c910fcf19fec847fcbf39650c47b378d89195bfc22228c36152d7"
+    },
+    {
+      "path": "data/demo/living_window/open_side.png",
+      "bytes": 242489,
+      "sha256": "6d74ceb1322db1c784572ce709a2bd094d75c89b2fa0bfcb1298f60127657dd2"
+    },
+    {
+      "path": "data/evaluation/images/bedroom_door/closed_0.png",
+      "bytes": 239250,
+      "sha256": "8e9d284499d2753b37952a5e06ed33b9d62c72cae15ec66c0f9b6f91b91f6b36"
+    },
+    {
+      "path": "data/evaluation/images/bedroom_door/closed_1.png",
+      "bytes": 239520,
+      "sha256": "b2aab211277f7d9712b4be170b0ecfe6169865d5c93d53ed6078eda2db9740cb"
+    },
+    {
+      "path": "data/evaluation/images/bedroom_door/closed_2.png",
+      "bytes": 239552,
+      "sha256": "8003c2ff793f1f66e47be9c65a3eae15fe114eed792dba001a98d977bcb67d87"
+    },
+    {
+      "path": "data/evaluation/images/bedroom_door/closed_3.png",
+      "bytes": 239674,
+      "sha256": "5ee846e41938dd9c7989db3387a11e0d770fba06de85fc8a0f025caae752f782"
+    },
+    {
+      "path": "data/evaluation/images/bedroom_door/open_0.png",
+      "bytes": 241472,
+      "sha256": "1e4e9a211cdcf0306b91be92f1e40ca09f7fe6b4585444f88749bc7587f634ed"
+    },
+    {
+      "path": "data/evaluation/images/bedroom_door/open_1.png",
+      "bytes": 241743,
+      "sha256": "6be6d6600bb09586c6e26840ee4d8862eb9d3e2d4986e0b14288f7396c6997db"
+    },
+    {
+      "path": "data/evaluation/images/bedroom_door/open_2.png",
+      "bytes": 241641,
+      "sha256": "21cf70e2d51168b94b141797e7fe0117a4b082a7f3700c12f9d582f8830ecf4d"
+    },
+    {
+      "path": "data/evaluation/images/bedroom_door/open_3.png",
+      "bytes": 241871,
+      "sha256": "e7fc8d3f69d1976d689cf53280523738a3e2890f7a319702293f46d957110fe0"
+    },
+    {
+      "path": "data/evaluation/images/kitchen_lamp/off_0.png",
+      "bytes": 234979,
+      "sha256": "ca642c8413b88e485c12515d8a3f0732cbf33547f32391cb40a70e993e1be7ce"
+    },
+    {
+      "path": "data/evaluation/images/kitchen_lamp/off_1.png",
+      "bytes": 235263,
+      "sha256": "ee97d520ce22d1a10cf338d2a7f5b20485fd1761424f27746ad4501885250fd4"
+    },
+    {
+      "path": "data/evaluation/images/kitchen_lamp/off_2.png",
+      "bytes": 235282,
+      "sha256": "45c098ecaa71cb064e3155745184f0f943003fb587760e2b9dcb64f29bf62b7c"
+    },
+    {
+      "path": "data/evaluation/images/kitchen_lamp/off_3.png",
+      "bytes": 235421,
+      "sha256": "ce7bfa0e99e4a8ea5e3fa515fa81da3ae47153eee871f241889fd207e1ac35f2"
+    },
+    {
+      "path": "data/evaluation/images/kitchen_lamp/on_0.png",
+      "bytes": 235278,
+      "sha256": "6298b0ee97e123464a7627cd92179c321dcccd7c8b1b95624873279b8b4434f5"
+    },
+    {
+      "path": "data/evaluation/images/kitchen_lamp/on_1.png",
+      "bytes": 235661,
+      "sha256": "66662d4cbf99da8ddd5cda24f7f8db92df945222eb0e394743139dbcb3cc88fd"
+    },
+    {
+      "path": "data/evaluation/images/kitchen_lamp/on_2.png",
+      "bytes": 235486,
+      "sha256": "32ccbc8b99cd8d3db93a8bdfc65e4ce38bbfea3892784cfebeccda21dd330ef5"
+    },
+    {
+      "path": "data/evaluation/images/kitchen_lamp/on_3.png",
+      "bytes": 235751,
+      "sha256": "549a248bd5f5516119e8f9cd505196a7200277bcc76295e25bf6fa3cbfe88604"
+    },
+    {
+      "path": "data/evaluation/images/living_window/closed_0.png",
+      "bytes": 239062,
+      "sha256": "85ce54b01945dcaf2c34a4ca213ba569c4b63238d1f2e75fb6c66708aa45db3b"
+    },
+    {
+      "path": "data/evaluation/images/living_window/closed_1.png",
+      "bytes": 239301,
+      "sha256": "12c15fb196c6be647a065dbad5983591e4bc26166e075485aa0c8046c070e861"
+    },
+    {
+      "path": "data/evaluation/images/living_window/closed_2.png",
+      "bytes": 239535,
+      "sha256": "63b85248a12730f746ca6049f713e862480bb930ccdc613d117f6ca55fbb9094"
+    },
+    {
+      "path": "data/evaluation/images/living_window/closed_3.png",
+      "bytes": 239645,
+      "sha256": "c7d059c34d66008b320170f5b988eea9e942b60a53e61c182c786ff443800e72"
+    },
+    {
+      "path": "data/evaluation/images/living_window/open_0.png",
+      "bytes": 242440,
+      "sha256": "b14bf671808cf27b03239deaa850f2c545c92b1af83a7c8956a59a35872f28f6"
+    },
+    {
+      "path": "data/evaluation/images/living_window/open_1.png",
+      "bytes": 242804,
+      "sha256": "6b968efc63e9c55a3968feac9fc1031c22406edfacc9ab6e052c3a7fd34dbf1e"
+    },
+    {
+      "path": "data/evaluation/images/living_window/open_2.png",
+      "bytes": 242673,
+      "sha256": "1ea0d3173e94740286101fc4554f871dce5d90f41981817f566fb8944e04b12a"
+    },
+    {
+      "path": "data/evaluation/images/living_window/open_3.png",
+      "bytes": 242883,
+      "sha256": "abe40fbf49114eb634883dc97a0d58ecb2e6f286e9b7fd2c3c91c077cd0f4abd"
+    },
+    {
+      "path": "data/evaluation/window_eval.json",
+      "bytes": 1444,
+      "sha256": "5ee8bc0d3562752a6969e9a6b8061ec9b64134aa65dbd6d5eff19a46e910c9e9"
+    },
+    {
+      "path": "data/reference/bedroom_door/closed_0.png",
+      "bytes": 239470,
+      "sha256": "4f41cf758d36f913217d1c0efab7e7d7941f69eef24330533942ee0e924c4509"
+    },
+    {
+      "path": "data/reference/bedroom_door/closed_1.png",
+      "bytes": 239768,
+      "sha256": "a9f405e9b24916a41bdabc7a8e8ace90d579f3d7925091884de39f8141eacdc4"
+    },
+    {
+      "path": "data/reference/bedroom_door/closed_2.png",
+      "bytes": 239728,
+      "sha256": "d88f2663f9925490fa7bef0abbbe30e6eaf776df3c92a68b844b215e76c9d3eb"
+    },
+    {
+      "path": "data/reference/bedroom_door/open_0.png",
+      "bytes": 241618,
+      "sha256": "06647f6b028b7dfc46cda32f25655524d0dad9a13473bdebe97fa089a3ab2ca9"
+    },
+    {
+      "path": "data/reference/bedroom_door/open_1.png",
+      "bytes": 242270,
+      "sha256": "07a8dfa9f0ec736ab18bb1a0f8035f85c6ae85497f1987c41a103b40086d5529"
+    },
+    {
+      "path": "data/reference/bedroom_door/open_2.png",
+      "bytes": 242212,
+      "sha256": "22499c28e9183854b711c3b2b3d9b30534076265c540686fb91cabfcb033dc22"
+    },
+    {
+      "path": "data/reference/kitchen_lamp/off_0.png",
+      "bytes": 235177,
+      "sha256": "74a899f4b36252c293e530aa407be236280aa3b9a5430a4b8d714102b7bf12bc"
+    },
+    {
+      "path": "data/reference/kitchen_lamp/off_1.png",
+      "bytes": 235533,
+      "sha256": "80d029a1bb781872808eda634df444be1ec162134377cdb614a8bf5f5659ce41"
+    },
+    {
+      "path": "data/reference/kitchen_lamp/off_2.png",
+      "bytes": 235430,
+      "sha256": "b958b73a5e8796faa3947021128d736dde4ca3f8b68e20af10622357ce547ab9"
+    },
+    {
+      "path": "data/reference/kitchen_lamp/on_0.png",
+      "bytes": 235536,
+      "sha256": "8c78907d94be8452a59cff4c370c1cb59a9d5e41b039dbe353718cd7e984a46a"
+    },
+    {
+      "path": "data/reference/kitchen_lamp/on_1.png",
+      "bytes": 235785,
+      "sha256": "929f2b471c80a81a7ecb203d14dd3ba1fd4673b2bd16fa47a50d99a5988c38b8"
+    },
+    {
+      "path": "data/reference/kitchen_lamp/on_2.png",
+      "bytes": 235915,
+      "sha256": "009cb0715c5b9da9d8f389acc77577e85bb1a5446eeaee83db4bdeba608f5867"
+    },
+    {
+      "path": "data/reference/living_window/closed_0.png",
+      "bytes": 239198,
+      "sha256": "9b20c271386f8667d7d85846e43f6d7e510f3da93d589ddb402531dd3d5a0e84"
+    },
+    {
+      "path": "data/reference/living_window/closed_1.png",
+      "bytes": 239730,
+      "sha256": "b8c75e675c84fbed0ffcc2296469aeb24cd9d46070efd069cbe2d7f7256156b5"
+    },
+    {
+      "path": "data/reference/living_window/closed_2.png",
+      "bytes": 239620,
+      "sha256": "6aca977cd0bb427e722360a868c93887d1e0af2c2570cf337562632eefa1752e"
+    },
+    {
+      "path": "data/reference/living_window/open_0.png",
+      "bytes": 242522,
+      "sha256": "41078da49539e581c4d274e87002cdd63045669ddb5f2f7a9f74c530f701fd8b"
+    },
+    {
+      "path": "data/reference/living_window/open_1.png",
+      "bytes": 242896,
+      "sha256": "6837130f44ec8aedb29b43536e82943a668621db519391c1b6b4097ea6f6982c"
+    },
+    {
+      "path": "data/reference/living_window/open_2.png",
+      "bytes": 243042,
+      "sha256": "418dd1c028c8576e2ffac4d6593879232647d7c2cb44bbba5c9804b5cb643afc"
+    },
+    {
+      "path": "data/sample_images/entry_window.png",
+      "bytes": 2344,
+      "sha256": "cb55fc78bf28e480366eaf173f759d42c7da09b3a13e5a8fcc7127debc9242ed"
+    },
+    {
+      "path": "docs/development_baseline.md",
+      "bytes": 1220,
+      "sha256": "eb84be768968847ab8a39c8cff4ac821c825238acd74bfa6975dc736b5c02b10"
+    },
+    {
+      "path": "docs/HANDOFF.md",
+      "bytes": 4294,
+      "sha256": "815ca1f35020b780f31984b62db9eeb50ca7e0320c8ccbc1ded9e43cd3329f78"
+    },
+    {
+      "path": "docs/presentation_outline.md",
+      "bytes": 2147,
+      "sha256": "cf3c352d28990f7bbd9b176ee07d916e74089760a3a18b88679346fd947882f8"
+    },
+    {
+      "path": "docs/real_data_guide.md",
+      "bytes": 1921,
+      "sha256": "146db99d92ebb91da9efa1a213d708b6cf2b37bd87e2c7b968a8ef599c38c1a7"
+    },
+    {
+      "path": "docs/ubuntu_handoff.md",
+      "bytes": 1370,
+      "sha256": "733820da6fe8dfb76d157eb8c91c7132976998649a4cbf745c0442108d119697"
+    },
+    {
+      "path": "docs/windows_prototype.md",
+      "bytes": 2061,
+      "sha256": "ccf882d0feb973a6fe1d0715e78cfdc640eac7e898a94e9447189ce1df26b3f2"
+    },
+    {
+      "path": "MIGRATION_README.md",
+      "bytes": 983,
+      "sha256": "b8c3994b31be51b712d1a4026f86bef9dbf68be7aec817974d6cb2b2b7731218"
+    },
+    {
+      "path": "mission/__init__.py",
+      "bytes": 37,
+      "sha256": "dde1db62805a0bedaec736149e15d084c1591423f5c0ece8496040c33297959b"
+    },
+    {
+      "path": "mission/patrol.py",
+      "bytes": 7446,
+      "sha256": "b1688c9efecc38712c3d027097403eaba54066c70b6d37cd9c818c33fa6a6c7d"
+    },
+    {
+      "path": "navigation/__init__.py",
+      "bytes": 58,
+      "sha256": "e4f92e06127dc11196c07db55bb2afd42dd6c757ce07ad7a3cddcc7315d43c22"
+    },
+    {
+      "path": "navigation/astar.py",
+      "bytes": 2204,
+      "sha256": "1e4a2265a9b1d75945523ca4b765f9ca8318143b6598ab1fc0f076ba255137cf"
+    },
+    {
+      "path": "navigation/grid_map.py",
+      "bytes": 1169,
+      "sha256": "7d01b04ab46e5324fba2da81fd227c6716c14535969e36fbdd3bcc3e3f548915"
+    },
+    {
+      "path": "perception/__init__.py",
+      "bytes": 65,
+      "sha256": "e717399f0f9b6173044d9d8be4f81aed297888d51babb6d65c451ba38218ba93"
+    },
+    {
+      "path": "perception/base.py",
+      "bytes": 1045,
+      "sha256": "2a26a0c35493c1e7ed13a6afecd47bb37499044e03f01bd6629abf2035b6d2d9"
+    },
+    {
+      "path": "perception/evaluate.py",
+      "bytes": 2328,
+      "sha256": "8f04086ec8fe621f72bfd64eaf71931e1026966e1f461155266e312240fe574f"
+    },
+    {
+      "path": "perception/reference.py",
+      "bytes": 4190,
+      "sha256": "1746d305581b64e49fcb0d13b92164f705b762dee05d740ac2bb05d174ce4dd0"
+    },
+    {
+      "path": "perception/registry.py",
+      "bytes": 705,
+      "sha256": "14bdaccd2178fea2b119ea0a6e06342559d22ec62cecfa4ec0e80396927f8961"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3953,
+      "sha256": "7c87541c467b8493a5691b2ba434aeccd61c89344f47c1624dac1d29bae1a23f"
+    },
+    {
+      "path": "reporting/__init__.py",
+      "bytes": 49,
+      "sha256": "0f6d396afef102a4e08ab1374f420e9bbc09f728c6ae4ae2c82d4456ca8314a4"
+    },
+    {
+      "path": "reporting/event_log.py",
+      "bytes": 1704,
+      "sha256": "f95a313462cf8ad7b724f2c298693547866c089260693e2d626aa394cc922f79"
+    },
+    {
+      "path": "reporting/report.py",
+      "bytes": 10581,
+      "sha256": "41ae3d37fb4b57cbc9b911da297d69dc50ccc60a3c1c8b02a93faebf018cf8d4"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 39,
+      "sha256": "3691c18f1884846fb34d78d9341f4dee94876303f0e7bd19ac5f7a7729970154"
+    },
+    {
+      "path": "robotclaw/__init__.py",
+      "bytes": 73,
+      "sha256": "c39e888b00e0e64da039b9249462c56607d13cfbed62a450d7ae0ab6bb121af5"
+    },
+    {
+      "path": "robotclaw/backend.py",
+      "bytes": 1271,
+      "sha256": "ab710f39db38e440110110cd8d25db1f6b8ec55c683b6fa28ff37c4678d8ff83"
+    },
+    {
+      "path": "robotclaw/config.py",
+      "bytes": 3110,
+      "sha256": "365e5df7d1c62697ab7372ee4c477935e74b491862bbb7d8208a42d49c3259d2"
+    },
+    {
+      "path": "robotclaw/models.py",
+      "bytes": 2116,
+      "sha256": "1a040dbc04165b620fade7b50baeab61cf72b6faa7ae12ecb6305fb4d18fcce9"
+    },
+    {
+      "path": "robotclaw/sim_backend.py",
+      "bytes": 6790,
+      "sha256": "607611cb36a88ec0b82c1a2d9f7e0e2468fe99dfadcaf31ce682576d42eb73d4"
+    },
+    {
+      "path": "run_checks.bat",
+      "bytes": 87,
+      "sha256": "d80bf4aa5722b66ea55cfb6b0089395df4efc8bf2c1aae9d655f50c26b3e1f38"
+    },
+    {
+      "path": "run_demo.bat",
+      "bytes": 107,
+      "sha256": "de069d20bdd8b242458e921fa4c3cddba2dd9848909c3ce2be466ebcf9219b48"
+    },
+    {
+      "path": "runs/20261030-004441-cde45fb9/events.jsonl",
+      "bytes": 395,
+      "sha256": "b3a39d807f320ec860fc0ec735bfe1fcd39b36b9ef7dd50ca30aa6c34adada8e"
+    },
+    {
+      "path": "runs/20261030-004441-cde45fb9/evidence/001-entry_window.png",
+      "bytes": 2344,
+      "sha256": "cb55fc78bf28e480366eaf173f759d42c7da09b3a13e5a8fcc7127debc9242ed"
+    },
+    {
+      "path": "runs/20261030-004441-cde45fb9/report.html",
+      "bytes": 2361,
+      "sha256": "d855c8ab21d52b217bfe3936c039ed0eaff231096b2823455c87f9ae4baad65c"
+    },
+    {
+      "path": "runs/20261030-084010-7114a127/events.jsonl",
+      "bytes": 4162,
+      "sha256": "33e17ac571a62f8cd07529db0c2d5986525b92c28da1f99a528ecfd0b6076de3"
+    },
+    {
+      "path": "runs/20261030-084010-7114a127/evidence/01-01-living_window-primary.png",
+      "bytes": 245195,
+      "sha256": "61afbf97836e3a133f4f1118d09bf206f035e348bf8fa6aaa23ed0354de94608"
+    },
+    {
+      "path": "runs/20261030-084010-7114a127/evidence/01-02-living_window-review.png",
+      "bytes": 242489,
+      "sha256": "6d74ceb1322db1c784572ce709a2bd094d75c89b2fa0bfcb1298f60127657dd2"
+    },
+    {
+      "path": "runs/20261030-084010-7114a127/evidence/02-01-kitchen_lamp-primary.png",
+      "bytes": 235554,
+      "sha256": "4db3feb968390c18784986543d19df61e1ae9bd6979a70983fc663afabee0673"
+    },
+    {
+      "path": "runs/20261030-084010-7114a127/evidence/03-01-bedroom_door-primary.png",
+      "bytes": 239538,
+      "sha256": "9fcc30e5a9b2acaba7eb344689f316d1c6c5daa6d16a9eb25b7493da0efd4901"
+    },
+    {
+      "path": "runs/20261030-084010-7114a127/map.svg",
+      "bytes": 11865,
+      "sha256": "3256f7a7d30345cc9aba25d3ef101121f534a4b326f53cc594dcb5ee2156b1de"
+    },
+    {
+      "path": "runs/20261030-084010-7114a127/report.html",
+      "bytes": 6471,
+      "sha256": "1dc2b6f2e73afe03f1a59819c873fe199ed853b687668c341043c76e8553a68b"
+    },
+    {
+      "path": "runs/20261030-084010-7114a127/report_metrics.jsonl",
+      "bytes": 418,
+      "sha256": "ac5856cc9514396a6e13e415a3ec1c2f72d51917d61a5d258a9988727d525d20"
+    },
+    {
+      "path": "runs/accept-20261030-011010-anomaly/events.jsonl",
+      "bytes": 4199,
+      "sha256": "409324af8bb28d9bc8160cc25fbd97287e062099919da43f96a179d14ead9d21"
+    },
+    {
+      "path": "runs/accept-20261030-011010-anomaly/evidence/01-01-living_window-primary.png",
+      "bytes": 245195,
+      "sha256": "61afbf97836e3a133f4f1118d09bf206f035e348bf8fa6aaa23ed0354de94608"
+    },
+    {
+      "path": "runs/accept-20261030-011010-anomaly/evidence/01-02-living_window-review.png",
+      "bytes": 242489,
+      "sha256": "6d74ceb1322db1c784572ce709a2bd094d75c89b2fa0bfcb1298f60127657dd2"
+    },
+    {
+      "path": "runs/accept-20261030-011010-anomaly/evidence/02-01-kitchen_lamp-primary.png",
+      "bytes": 235554,
+      "sha256": "4db3feb968390c18784986543d19df61e1ae9bd6979a70983fc663afabee0673"
+    },
+    {
+      "path": "runs/accept-20261030-011010-anomaly/evidence/03-01-bedroom_door-primary.png",
+      "bytes": 239538,
+      "sha256": "9fcc30e5a9b2acaba7eb344689f316d1c6c5daa6d16a9eb25b7493da0efd4901"
+    },
+    {
+      "path": "runs/accept-20261030-011010-anomaly/map.svg",
+      "bytes": 11865,
+      "sha256": "3256f7a7d30345cc9aba25d3ef101121f534a4b326f53cc594dcb5ee2156b1de"
+    },
+    {
+      "path": "runs/accept-20261030-011010-anomaly/report.html",
+      "bytes": 6484,
+      "sha256": "0e5abfe8af70be796837f3c8b480282577a95a43e0d82dd3deb125e77400795f"
+    },
+    {
+      "path": "runs/accept-20261030-011010-anomaly/report_metrics.jsonl",
+      "bytes": 436,
+      "sha256": "81a5858ca2ccda7cf8e395176fb2863443ce3d8797e01807ba211a8e44b0cdff"
+    },
+    {
+      "path": "runs/accept-20261030-011010-normal/events.jsonl",
+      "bytes": 3507,
+      "sha256": "25b0111332ccd74dc1025a462f1726ed496b34e86deacf7d59b52443f3ead0c0"
+    },
+    {
+      "path": "runs/accept-20261030-011010-normal/evidence/01-01-living_window-primary.png",
+      "bytes": 239318,
+      "sha256": "7dab53b8e28cec8cfc3c6e3e5be2b6e0747c8e2ea7e7802875173e21ceb28c56"
+    },
+    {
+      "path": "runs/accept-20261030-011010-normal/evidence/02-01-kitchen_lamp-primary.png",
+      "bytes": 235185,
+      "sha256": "b788bbec8e8c161cc5d65212cf485e1db1d9c9cef1e5f094f6bb21e82765f453"
+    },
+    {
+      "path": "runs/accept-20261030-011010-normal/evidence/03-01-bedroom_door-primary.png",
+      "bytes": 239538,
+      "sha256": "9fcc30e5a9b2acaba7eb344689f316d1c6c5daa6d16a9eb25b7493da0efd4901"
+    },
+    {
+      "path": "runs/accept-20261030-011010-normal/map.svg",
+      "bytes": 11690,
+      "sha256": "8e6d5383f51106f9da7c225f5dddf4fa60a2af5af7654217e853f21407480e53"
+    },
+    {
+      "path": "runs/accept-20261030-011010-normal/report.html",
+      "bytes": 5642,
+      "sha256": "3032ce9d476a8c7e352d1b305f47afb089230287718a36f5831d93e7b7891e90"
+    },
+    {
+      "path": "runs/accept-20261030-011010-normal/report_metrics.jsonl",
+      "bytes": 433,
+      "sha256": "756ae0105652b9af4dd83fcd61940a68ae50deae14482d356688506db4e95b03"
+    },
+    {
+      "path": "runs/accept-20261030-011010-obstacle/events.jsonl",
+      "bytes": 3519,
+      "sha256": "2da48a2b1d363454ea3f02eac1cee5f66f776d0f12ddfd05eaedf7354a0e9618"
+    },
+    {
+      "path": "runs/accept-20261030-011010-obstacle/evidence/01-01-living_window-primary.png",
+      "bytes": 239318,
+      "sha256": "7dab53b8e28cec8cfc3c6e3e5be2b6e0747c8e2ea7e7802875173e21ceb28c56"
+    },
+    {
+      "path": "runs/accept-20261030-011010-obstacle/evidence/02-01-kitchen_lamp-primary.png",
+      "bytes": 235185,
+      "sha256": "b788bbec8e8c161cc5d65212cf485e1db1d9c9cef1e5f094f6bb21e82765f453"
+    },
+    {
+      "path": "runs/accept-20261030-011010-obstacle/evidence/03-01-bedroom_door-primary.png",
+      "bytes": 239538,
+      "sha256": "9fcc30e5a9b2acaba7eb344689f316d1c6c5daa6d16a9eb25b7493da0efd4901"
+    },
+    {
+      "path": "runs/accept-20261030-011010-obstacle/map.svg",
+      "bytes": 11690,
+      "sha256": "8e6d5383f51106f9da7c225f5dddf4fa60a2af5af7654217e853f21407480e53"
+    },
+    {
+      "path": "runs/accept-20261030-011010-obstacle/report.html",
+      "bytes": 5784,
+      "sha256": "7dd08f7e1a0accd5e2dc401211fbba5253ee5a5843f48cb08718b8f8ddc0ac2a"
+    },
+    {
+      "path": "runs/accept-20261030-011010-obstacle/report_metrics.jsonl",
+      "bytes": 439,
+      "sha256": "0f64e943281c33b8f700d67e8e2319f6dbcdf8ed88a658b2e4cd94ae5fba7bf5"
+    },
+    {
+      "path": "runs/accept-20261030-011311-anomaly/events.jsonl",
+      "bytes": 4197,
+      "sha256": "ea2a0de6117c5de6cfc07ba89bf7d04af87c6a063aba82e1fffc6eebbc941ef4"
+    },
+    {
+      "path": "runs/accept-20261030-011311-anomaly/evidence/01-01-living_window-primary.png",
+      "bytes": 245195,
+      "sha256": "61afbf97836e3a133f4f1118d09bf206f035e348bf8fa6aaa23ed0354de94608"
+    },
+    {
+      "path": "runs/accept-20261030-011311-anomaly/evidence/01-02-living_window-review.png",
+      "bytes": 242489,
+      "sha256": "6d74ceb1322db1c784572ce709a2bd094d75c89b2fa0bfcb1298f60127657dd2"
+    },
+    {
+      "path": "runs/accept-20261030-011311-anomaly/evidence/02-01-kitchen_lamp-primary.png",
+      "bytes": 235554,
+      "sha256": "4db3feb968390c18784986543d19df61e1ae9bd6979a70983fc663afabee0673"
+    },
+    {
+      "path": "runs/accept-20261030-011311-anomaly/evidence/03-01-bedroom_door-primary.png",
+      "bytes": 239538,
+      "sha256": "9fcc30e5a9b2acaba7eb344689f316d1c6c5daa6d16a9eb25b7493da0efd4901"
+    },
+    {
+      "path": "runs/accept-20261030-011311-anomaly/map.svg",
+      "bytes": 11865,
+      "sha256": "3256f7a7d30345cc9aba25d3ef101121f534a4b326f53cc594dcb5ee2156b1de"
+    },
+    {
+      "path": "runs/accept-20261030-011311-anomaly/report.html",
+      "bytes": 6483,
+      "sha256": "72c57fc5d102f410053d1c1ede90ce47930539256e78d7ebcd6735d64f9d7c1e"
+    },
+    {
+      "path": "runs/accept-20261030-011311-anomaly/report_metrics.jsonl",
+      "bytes": 435,
+      "sha256": "d14babbc2f55829f3072e63a9686fafd8bd8a4a70d4b8c3e0825bf855a05824d"
+    },
+    {
+      "path": "runs/accept-20261030-011311-normal/events.jsonl",
+      "bytes": 3507,
+      "sha256": "9d2f6c8a394639922fcca8c51a4a0def3a61b8ec23fbc06744becb0fa51fd696"
+    },
+    {
+      "path": "runs/accept-20261030-011311-normal/evidence/01-01-living_window-primary.png",
+      "bytes": 239318,
+      "sha256": "7dab53b8e28cec8cfc3c6e3e5be2b6e0747c8e2ea7e7802875173e21ceb28c56"
+    },
+    {
+      "path": "runs/accept-20261030-011311-normal/evidence/02-01-kitchen_lamp-primary.png",
+      "bytes": 235185,
+      "sha256": "b788bbec8e8c161cc5d65212cf485e1db1d9c9cef1e5f094f6bb21e82765f453"
+    },
+    {
+      "path": "runs/accept-20261030-011311-normal/evidence/03-01-bedroom_door-primary.png",
+      "bytes": 239538,
+      "sha256": "9fcc30e5a9b2acaba7eb344689f316d1c6c5daa6d16a9eb25b7493da0efd4901"
+    },
+    {
+      "path": "runs/accept-20261030-011311-normal/map.svg",
+      "bytes": 11690,
+      "sha256": "8e6d5383f51106f9da7c225f5dddf4fa60a2af5af7654217e853f21407480e53"
+    },
+    {
+      "path": "runs/accept-20261030-011311-normal/report.html",
+      "bytes": 5642,
+      "sha256": "7dee2cda51c8294f87107a3e151e6c62961a86ada750192116dd35d2afee1e84"
+    },
+    {
+      "path": "runs/accept-20261030-011311-normal/report_metrics.jsonl",
+      "bytes": 433,
+      "sha256": "4637c21596b7fee286cc1a5ff0855dd3da84652e6ed4bfb0ecbb3d58b9e7e70e"
+    },
+    {
+      "path": "runs/accept-20261030-011311-obstacle/events.jsonl",
+      "bytes": 3519,
+      "sha256": "5b2acedf8e4df3526813b71ea45d64c3e8a607a0ae5070dae25557a214d8d57b"
+    },
+    {
+      "path": "runs/accept-20261030-011311-obstacle/evidence/01-01-living_window-primary.png",
+      "bytes": 239318,
+      "sha256": "7dab53b8e28cec8cfc3c6e3e5be2b6e0747c8e2ea7e7802875173e21ceb28c56"
+    },
+    {
+      "path": "runs/accept-20261030-011311-obstacle/evidence/02-01-kitchen_lamp-primary.png",
+      "bytes": 235185,
+      "sha256": "b788bbec8e8c161cc5d65212cf485e1db1d9c9cef1e5f094f6bb21e82765f453"
+    },
+    {
+      "path": "runs/accept-20261030-011311-obstacle/evidence/03-01-bedroom_door-primary.png",
+      "bytes": 239538,
+      "sha256": "9fcc30e5a9b2acaba7eb344689f316d1c6c5daa6d16a9eb25b7493da0efd4901"
+    },
+    {
+      "path": "runs/accept-20261030-011311-obstacle/map.svg",
+      "bytes": 11690,
+      "sha256": "8e6d5383f51106f9da7c225f5dddf4fa60a2af5af7654217e853f21407480e53"
+    },
+    {
+      "path": "runs/accept-20261030-011311-obstacle/report.html",
+      "bytes": 5784,
+      "sha256": "30d9e72a4fccaedcf5a352480acd0ae0322a3b06ed68634c4a266a704cae31f0"
+    },
+    {
+      "path": "runs/accept-20261030-011311-obstacle/report_metrics.jsonl",
+      "bytes": 439,
+      "sha256": "46d2403d893cae71d34771934003729ca667ff4784593e3d9fb9701471175cef"
+    },
+    {
+      "path": "runs/accept-20261030-084031-anomaly/events.jsonl",
+      "bytes": 4198,
+      "sha256": "29ee67489ce60705def4277613cf70d1020ba68bd8b2c154914cce62d1b3a025"
+    },
+    {
+      "path": "runs/accept-20261030-084031-anomaly/evidence/01-01-living_window-primary.png",
+      "bytes": 245195,
+      "sha256": "61afbf97836e3a133f4f1118d09bf206f035e348bf8fa6aaa23ed0354de94608"
+    },
+    {
+      "path": "runs/accept-20261030-084031-anomaly/evidence/01-02-living_window-review.png",
+      "bytes": 242489,
+      "sha256": "6d74ceb1322db1c784572ce709a2bd094d75c89b2fa0bfcb1298f60127657dd2"
+    },
+    {
+      "path": "runs/accept-20261030-084031-anomaly/evidence/02-01-kitchen_lamp-primary.png",
+      "bytes": 235554,
+      "sha256": "4db3feb968390c18784986543d19df61e1ae9bd6979a70983fc663afabee0673"
+    },
+    {
+      "path": "runs/accept-20261030-084031-anomaly/evidence/03-01-bedroom_door-primary.png",
+      "bytes": 239538,
+      "sha256": "9fcc30e5a9b2acaba7eb344689f316d1c6c5daa6d16a9eb25b7493da0efd4901"
+    },
+    {
+      "path": "runs/accept-20261030-084031-anomaly/map.svg",
+      "bytes": 11865,
+      "sha256": "3256f7a7d30345cc9aba25d3ef101121f534a4b326f53cc594dcb5ee2156b1de"
+    },
+    {
+      "path": "runs/accept-20261030-084031-anomaly/report.html",
+      "bytes": 6483,
+      "sha256": "9e91b131f979e099219ad152db3b9bdab9cd3345b897111fec9bf74df4cd9357"
+    },
+    {
+      "path": "runs/accept-20261030-084031-anomaly/report_metrics.jsonl",
+      "bytes": 436,
+      "sha256": "20f03ca54bdc25bfbe4aa02ef0b073eb68381a063c3d3fedb8dbcc4a928d313b"
+    },
+    {
+      "path": "runs/accept-20261030-084031-normal/events.jsonl",
+      "bytes": 3507,
+      "sha256": "7680638a92d2d81d5ef227e512b74a9db64ed7d6173fd5cb2bbca7aa68493d3f"
+    },
+    {
+      "path": "runs/accept-20261030-084031-normal/evidence/01-01-living_window-primary.png",
+      "bytes": 239318,
+      "sha256": "7dab53b8e28cec8cfc3c6e3e5be2b6e0747c8e2ea7e7802875173e21ceb28c56"
+    },
+    {
+      "path": "runs/accept-20261030-084031-normal/evidence/02-01-kitchen_lamp-primary.png",
+      "bytes": 235185,
+      "sha256": "b788bbec8e8c161cc5d65212cf485e1db1d9c9cef1e5f094f6bb21e82765f453"
+    },
+    {
+      "path": "runs/accept-20261030-084031-normal/evidence/03-01-bedroom_door-primary.png",
+      "bytes": 239538,
+      "sha256": "9fcc30e5a9b2acaba7eb344689f316d1c6c5daa6d16a9eb25b7493da0efd4901"
+    },
+    {
+      "path": "runs/accept-20261030-084031-normal/map.svg",
+      "bytes": 11690,
+      "sha256": "8e6d5383f51106f9da7c225f5dddf4fa60a2af5af7654217e853f21407480e53"
+    },
+    {
+      "path": "runs/accept-20261030-084031-normal/report.html",
+      "bytes": 5642,
+      "sha256": "66ac1b9adc61fe0eb80d9de8fd837012e9647a9f57e1a0fee7fe1e2ee4d67e68"
+    },
+    {
+      "path": "runs/accept-20261030-084031-normal/report_metrics.jsonl",
+      "bytes": 432,
+      "sha256": "d1fa7a8575ff7fd04e0bd17eb4c6b8c060890fc0a17c09b0d7bae8da07a3d29e"
+    },
+    {
+      "path": "runs/accept-20261030-084031-obstacle/events.jsonl",
+      "bytes": 3518,
+      "sha256": "218014378b6e8792c33a6e62086fafdef648d25143405e847074c89fe2b489d5"
+    },
+    {
+      "path": "runs/accept-20261030-084031-obstacle/evidence/01-01-living_window-primary.png",
+      "bytes": 239318,
+      "sha256": "7dab53b8e28cec8cfc3c6e3e5be2b6e0747c8e2ea7e7802875173e21ceb28c56"
+    },
+    {
+      "path": "runs/accept-20261030-084031-obstacle/evidence/02-01-kitchen_lamp-primary.png",
+      "bytes": 235185,
+      "sha256": "b788bbec8e8c161cc5d65212cf485e1db1d9c9cef1e5f094f6bb21e82765f453"
+    },
+    {
+      "path": "runs/accept-20261030-084031-obstacle/evidence/03-01-bedroom_door-primary.png",
+      "bytes": 239538,
+      "sha256": "9fcc30e5a9b2acaba7eb344689f316d1c6c5daa6d16a9eb25b7493da0efd4901"
+    },
+    {
+      "path": "runs/accept-20261030-084031-obstacle/map.svg",
+      "bytes": 11690,
+      "sha256": "8e6d5383f51106f9da7c225f5dddf4fa60a2af5af7654217e853f21407480e53"
+    },
+    {
+      "path": "runs/accept-20261030-084031-obstacle/report.html",
+      "bytes": 5784,
+      "sha256": "8162b33189aeab755204796a1d7fa622c57a9716580a12d88b04c21d32eaf806"
+    },
+    {
+      "path": "runs/accept-20261030-084031-obstacle/report_metrics.jsonl",
+      "bytes": 439,
+      "sha256": "232d34e1d91d6583c1845f397678764a4d559372eabcb03536b6b3d62ee9e327"
+    },
+    {
+      "path": "runs/evaluation/perception_metrics.json",
+      "bytes": 646,
+      "sha256": "8afcd44d4651594d2234cbc179449e390f55c17f4945279d6b9249cf82d31282"
+    },
+    {
+      "path": "runs/windows-anomaly-review/events.jsonl",
+      "bytes": 4140,
+      "sha256": "9fdd81e280afb138898e97968391954b2ef8f84e4ab19307f59e03131657e47b"
+    },
+    {
+      "path": "runs/windows-anomaly-review/evidence/01-01-living_window-primary.png",
+      "bytes": 245195,
+      "sha256": "61afbf97836e3a133f4f1118d09bf206f035e348bf8fa6aaa23ed0354de94608"
+    },
+    {
+      "path": "runs/windows-anomaly-review/evidence/01-02-living_window-review.png",
+      "bytes": 242489,
+      "sha256": "6d74ceb1322db1c784572ce709a2bd094d75c89b2fa0bfcb1298f60127657dd2"
+    },
+    {
+      "path": "runs/windows-anomaly-review/evidence/02-01-kitchen_lamp-primary.png",
+      "bytes": 235554,
+      "sha256": "4db3feb968390c18784986543d19df61e1ae9bd6979a70983fc663afabee0673"
+    },
+    {
+      "path": "runs/windows-anomaly-review/evidence/03-01-bedroom_door-primary.png",
+      "bytes": 239538,
+      "sha256": "9fcc30e5a9b2acaba7eb344689f316d1c6c5daa6d16a9eb25b7493da0efd4901"
+    },
+    {
+      "path": "runs/windows-anomaly-review/map.svg",
+      "bytes": 11865,
+      "sha256": "3256f7a7d30345cc9aba25d3ef101121f534a4b326f53cc594dcb5ee2156b1de"
+    },
+    {
+      "path": "runs/windows-anomaly-review/report.html",
+      "bytes": 6452,
+      "sha256": "d3524c855bbf4e0f9e24511f2b9450991c46514c84f37b59f1b6ccad9afe633d"
+    },
+    {
+      "path": "runs/windows-anomaly-review/report_metrics.jsonl",
+      "bytes": 412,
+      "sha256": "6a833a3d1554d0389f401be1c07a93f4095267bf5917b9abf2b756756ef2e394"
+    },
+    {
+      "path": "runs/windows-obstacle-recovery/events.jsonl",
+      "bytes": 3485,
+      "sha256": "457ab43d3020808e4e7acdedc6d8b2a5265a033c46e5b73f8379d3fac66d00fe"
+    },
+    {
+      "path": "runs/windows-obstacle-recovery/evidence/01-01-living_window-primary.png",
+      "bytes": 239318,
+      "sha256": "7dab53b8e28cec8cfc3c6e3e5be2b6e0747c8e2ea7e7802875173e21ceb28c56"
+    },
+    {
+      "path": "runs/windows-obstacle-recovery/evidence/02-01-kitchen_lamp-primary.png",
+      "bytes": 235185,
+      "sha256": "b788bbec8e8c161cc5d65212cf485e1db1d9c9cef1e5f094f6bb21e82765f453"
+    },
+    {
+      "path": "runs/windows-obstacle-recovery/evidence/03-01-bedroom_door-primary.png",
+      "bytes": 239538,
+      "sha256": "9fcc30e5a9b2acaba7eb344689f316d1c6c5daa6d16a9eb25b7493da0efd4901"
+    },
+    {
+      "path": "runs/windows-obstacle-recovery/map.svg",
+      "bytes": 11690,
+      "sha256": "8e6d5383f51106f9da7c225f5dddf4fa60a2af5af7654217e853f21407480e53"
+    },
+    {
+      "path": "runs/windows-obstacle-recovery/report.html",
+      "bytes": 5774,
+      "sha256": "c86146b83237f33f93af5efed917f9867d30c8d120c8b0e2c3d879f279658240"
+    },
+    {
+      "path": "runs/windows-obstacle-recovery/report_metrics.jsonl",
+      "bytes": 421,
+      "sha256": "9d067176460be28ccd558475c1c5ae276a8e220d4e1f5de7f94b791ded7940e2"
+    },
+    {
+      "path": "runs/windows_acceptance/active_review_demo.log",
+      "bytes": 1186,
+      "sha256": "0ad10b96f874037b286876c3f15d4621102b6b013ae07233816782b3eefba1ea"
+    },
+    {
+      "path": "runs/windows_acceptance/normal_demo.log",
+      "bytes": 865,
+      "sha256": "71e48524d39d0a3e50f1650f38e333853c23e00684e92816590ccf1b6a4591c6"
+    },
+    {
+      "path": "runs/windows_acceptance/obstacle_recovery_demo.log",
+      "bytes": 893,
+      "sha256": "1fd302487229b9c0a2ea30a38a1d79916404b4958987727a105626a6652278f4"
+    },
+    {
+      "path": "runs/windows_acceptance/perception_evaluation.log",
+      "bytes": 715,
+      "sha256": "4aee91dfa745a55cb38f342fb208fc90372877a54539e84313b0d5e34b8eabb9"
+    },
+    {
+      "path": "runs/windows_acceptance/scene_validation.log",
+      "bytes": 221,
+      "sha256": "1bfa92a606ef946549ad218bc80c20a9fd6a4f9ddaa1e0400c3b4777467786d3"
+    },
+    {
+      "path": "runs/windows_acceptance/summary.json",
+      "bytes": 2623,
+      "sha256": "ded9b9d4a8d3465a516aa6f829c5c18b62310fd9f831b458416c9f9abf486900"
+    },
+    {
+      "path": "runs/windows_acceptance/unit_tests.log",
+      "bytes": 2063,
+      "sha256": "6f45e32ea2ec6b4f75555df07c9915146adfa111c7734f76afc73ecae45a7301"
+    },
+    {
+      "path": "scripts/evaluate_perception.py",
+      "bytes": 1622,
+      "sha256": "198d3e974907e6912d734444ba04dd27d17f8a5dfea838fe9aaca1c1d162f17f"
+    },
+    {
+      "path": "scripts/package_migration.py",
+      "bytes": 3237,
+      "sha256": "deb41939d25c192da262b1ded69cd246ae15c6176c345da62694b8501d243a7e"
+    },
+    {
+      "path": "scripts/run_all_checks.py",
+      "bytes": 2874,
+      "sha256": "75e008d058794a2bc83f8ee31cef8e951cf645784956c69d3bf541ededfd2df8"
+    },
+    {
+      "path": "scripts/run_demo.py",
+      "bytes": 2449,
+      "sha256": "e7993578b3f6940fa5186bd445f5730bf7c912f51b0dce7157a836717a721166"
+    },
+    {
+      "path": "scripts/split_dataset.py",
+      "bytes": 3397,
+      "sha256": "c1d9d758958fa3afa218ab8f9b4ab6bc2f9a8c6133a5b0c82eaa20eece4822f4"
+    },
+    {
+      "path": "scripts/validate_scene.py",
+      "bytes": 2238,
+      "sha256": "9d0582317d2a851e11a170e4b20784cd3b0a17d1c39f96c8503ee45ef6ed7199"
+    },
+    {
+      "path": "tests/test_dataset_split.py",
+      "bytes": 1357,
+      "sha256": "27db41836b36873289e01575994fcb43141b23f5113796f2f724368079179e2f"
+    },
+    {
+      "path": "tests/test_demo_mission.py",
+      "bytes": 2495,
+      "sha256": "46ef91cca926b1a71f8b35c94ae2eb459e8cfcd88d938420584e937dd22f75d5"
+    },
+    {
+      "path": "tests/test_navigation.py",
+      "bytes": 1729,
+      "sha256": "5aa667d7faf41fa05ace96f1b5968689e4dbc18a0fd26d677588449b2025c150"
+    },
+    {
+      "path": "tests/test_patrol.py",
+      "bytes": 3955,
+      "sha256": "a5320a2a9e17b6dddb881a5493c555d31c469e43bdb529b55b998d70ecddfa9c"
+    },
+    {
+      "path": "tests/test_perception.py",
+      "bytes": 2142,
+      "sha256": "82737d46695474f432f5d28fd8949363d812141d4bb12619204a5f6d7cabc244"
+    },
+    {
+      "path": "tools/generate_demo_assets.py",
+      "bytes": 8712,
+      "sha256": "1d19f91133d341ca82d2569476ebe1f06c32fa3c488c5bb181d7fa84be4bc14b"
+    },
+    {
+      "path": "work/article_0.html",
+      "bytes": 23838,
+      "sha256": "3a350bb56238ef9385143488eea5c87fed4257eef23b3c24c791a0ac13f703e0"
+    },
+    {
+      "path": "work/article_1.html",
+      "bytes": 40001,
+      "sha256": "05b4fd7ac5ef706002d3276f9223f000bc6d8dc1ec4936c678c928617dbe00ed"
+    },
+    {
+      "path": "work/baidu_history.html",
+      "bytes": 227,
+      "sha256": "08934b47d81ff4a2f66b104ab19de1d9904e3c5e64a5eda26585d5351937aefc"
+    },
+    {
+      "path": "work/bing_0.html",
+      "bytes": 103729,
+      "sha256": "087016dcacd345209195fc4945b5475402bfbc18da81e84278c4e2d516f31743"
+    },
+    {
+      "path": "work/bing_1.html",
+      "bytes": 102093,
+      "sha256": "1afa4248bed96da80dc69fbe5198b38712454c9ec6c752eee39df3ade3b7ae65"
+    },
+    {
+      "path": "work/bing_2.html",
+      "bytes": 86230,
+      "sha256": "4a7dd55b86adf3f323f2734f92dbf7084e153b095d71e3fa638ede5ab5bcd6ad"
+    },
+    {
+      "path": "work/bing_3.html",
+      "bytes": 87733,
+      "sha256": "2d17f71aa975ac916c65535d50325eaf46608f539d21f56abaf57542c671b456"
+    },
+    {
+      "path": "work/check_demo.py",
+      "bytes": 654,
+      "sha256": "8ac2952f11627239ebc50115c74b6e3a42c5d10d50b513e161ac1f1234b5443c"
+    },
+    {
+      "path": "work/check_official_codex_docs.py",
+      "bytes": 357,
+      "sha256": "5df24827c601bfdc7b7474de1e4d5b135b8dd6c396f4d6d639fa7b5c36d60d81"
+    },
+    {
+      "path": "work/check_ros_eol.py",
+      "bytes": 338,
+      "sha256": "b57a0e5929f611091edcbc7858dea54fb88b373c2861fa0b120a59b9c869356a"
+    },
+    {
+      "path": "work/check_ros_versions.py",
+      "bytes": 1003,
+      "sha256": "89cc38b2c9eaa4bf4c0cf924db6f9c947dd398e62d85131dbfa8e24c4f296745"
+    },
+    {
+      "path": "work/check_ubuntu_iso.py",
+      "bytes": 544,
+      "sha256": "4dea14401dfccba258b6969885823b255103e364a7de5994825eed2096bc83f7"
+    },
+    {
+      "path": "work/clean_perception.py",
+      "bytes": 416,
+      "sha256": "6ac105de8c61ea4f9e053a8592757489689791614e91f4334872a314aef81c24"
+    },
+    {
+      "path": "work/contest2025.zip",
+      "bytes": 680754,
+      "sha256": "e47f9296f257472d7145e3617c78ea6a6ad4a2a9dce3b1168fd4c5b89e7937d9"
+    },
+    {
+      "path": "work/create_sample_png.py",
+      "bytes": 843,
+      "sha256": "429368c7b769469d0803b7e1c9a21badb6c86e76f6470080b30bb7bdc62c8282"
+    },
+    {
+      "path": "work/download_contest.py",
+      "bytes": 222,
+      "sha256": "c944f9ca52041d59071f791e1af8ed3392a8e68c7c7f00df204a8e809172d8a1"
+    },
+    {
+      "path": "work/download_peer_rules.py",
+      "bytes": 377,
+      "sha256": "4f2d1e34556a9665fef4eb237fdc633b3ccfb948e294b3615765eece711ee99a"
+    },
+    {
+      "path": "work/download_visual_and_2025.py",
+      "bytes": 589,
+      "sha256": "b428e97e8f22f6037a5cc15ec3f3c50a17b9fa9d632d3106f33e068c37732275"
+    },
+    {
+      "path": "work/embedded2026.pdf",
+      "bytes": 4638040,
+      "sha256": "041676ff4e2c6cf245b5c8b4da1aa3e20045ce4805bfe8553bfdda71aaf605b0"
+    },
+    {
+      "path": "work/extract_embedded_peer.py",
+      "bytes": 322,
+      "sha256": "63f9440ec07bcab1071bf8ae314496dc9257d5bae8ee412b724c746a15481d72"
+    },
+    {
+      "path": "work/extract_ros_release.py",
+      "bytes": 599,
+      "sha256": "b8458b92ab04988b15bfa43e199ad8eb0cb3eedfeb225594b7bb5f3beec71c4a"
+    },
+    {
+      "path": "work/extract_sogou_links.py",
+      "bytes": 641,
+      "sha256": "6f3fad77673999e908b401b1be4ad05eacda4731c64fe947ac7409e36d8e0276"
+    },
+    {
+      "path": "work/fetch_historical_tabs.py",
+      "bytes": 1119,
+      "sha256": "9ad9c36e474ad06578a2ec35a5b97e1ba7e75b00d14c56024ea8826ed3371969"
+    },
+    {
+      "path": "work/find_huawei_list_payload.py",
+      "bytes": 277,
+      "sha256": "ad2a323d601ab0fd50af8644c0c0e20bec19987ea75f0e0b314a27eab4e19cf9"
+    },
+    {
+      "path": "work/find_xe_calls.py",
+      "bytes": 150,
+      "sha256": "0fe210d215f1c061b29e6d3e1735e2995b7235a8698ddffcc18f3590b50edf3e"
+    },
+    {
+      "path": "work/fix_eval.py",
+      "bytes": 590,
+      "sha256": "f18ce15b5ef9e432799f2dd7bebfa7f667577c93a9198c39f5a837076308aac1"
+    },
+    {
+      "path": "work/fix_image_source.py",
+      "bytes": 363,
+      "sha256": "31adb4b673039b81eb6b1b4291cb01bae2a444e9543def9388fad66a920a01ed"
+    },
+    {
+      "path": "work/fix_tests.py",
+      "bytes": 1590,
+      "sha256": "b8bcc715a3131f7b2a4142f88e5856710524c6ff09e6012218d01fabe03b37c7"
+    },
+    {
+      "path": "work/follow_sogou.py",
+      "bytes": 377,
+      "sha256": "3a0d44a816f7c013eb379e07157bc3b33e246087f8116a002e41dcedfa030273"
+    },
+    {
+      "path": "work/historical_physical.json",
+      "bytes": 8078,
+      "sha256": "ee50691713548280e47cace0b9c08176c7dd57b4e9c520c09183c405f05686be"
+    },
+    {
+      "path": "work/historical_tabs.json",
+      "bytes": 956609,
+      "sha256": "92dd2c331884630655fb7d39ffd9109ca5cc46cda726d0927e5ac7f6c43bf5b4"
+    },
+    {
+      "path": "work/huawei_contest.html",
+      "bytes": 86765,
+      "sha256": "fbf194f579e2f75f5d23831e5b20f70e4d803078b38394d9d77c30c877a978c0"
+    },
+    {
+      "path": "work/huawei_list.js",
+      "bytes": 62192,
+      "sha256": "107d6730a826251e74433ccedd1d5915985d293df76320201416041817af9a2c"
+    },
+    {
+      "path": "work/huawei_portal.js",
+      "bytes": 567665,
+      "sha256": "1483c5fe4af8701ecfd11d11d3125e7c6d81bf1a5cff9aa9779046225865c0e9"
+    },
+    {
+      "path": "work/inspect_huawei_api.py",
+      "bytes": 418,
+      "sha256": "e07f69ef12fb0a43e9392b06496798b1592a4e826f7ce7421d8e552a877f765c"
+    },
+    {
+      "path": "work/inspect_huawei_list.py",
+      "bytes": 377,
+      "sha256": "73451f7d5a08e07196fcd37827a82317f9766ee02815dfb26b0d0f12abf50872"
+    },
+    {
+      "path": "work/list_historical_physical.py",
+      "bytes": 791,
+      "sha256": "e980ad56356616ffeba49236a910b7a2b1f2e4e2bef0e613c8ce840bfca8da0b"
+    },
+    {
+      "path": "work/parse_bing.py",
+      "bytes": 459,
+      "sha256": "44920908aca0e0f19ea0d538e0734ee246eb072b9659d34e21e8774e1465c2ce"
+    },
+    {
+      "path": "work/parse_sogou.py",
+      "bytes": 305,
+      "sha256": "4c04a7a620c1dc1a0507ff76d538599d2b9a919dee4648775aeebab3052cdb3d"
+    },
+    {
+      "path": "work/physical.jpg",
+      "bytes": 48419,
+      "sha256": "1528155f3701ddb473a7557b02bbbd4bf4828c397f56df3cc018cdc07a5222c7"
+    },
+    {
+      "path": "work/read_history_articles.py",
+      "bytes": 687,
+      "sha256": "82bf1312f1e23239977f90161f88ac5ccefd0c7c29fb231dbe8e527abb2d2395"
+    },
+    {
+      "path": "work/read_peer_rules.py",
+      "bytes": 426,
+      "sha256": "fb7e713a2101da591c52c828f6680f56b50aea3b86b27f2442168771a6e792f0"
+    },
+    {
+      "path": "work/robocup2025.pdf",
+      "bytes": 1065889,
+      "sha256": "97f4baff17ead38a578003c63ab5fbc1c26b3938061e3f578b4f96d863f87814"
+    },
+    {
+      "path": "work/search_contest_text.py",
+      "bytes": 355,
+      "sha256": "117c349c9dbd997cc6434f9bf82d9d9976790a862066004a518f0eeb8e08648b"
+    },
+    {
+      "path": "work/search_engines.py",
+      "bytes": 536,
+      "sha256": "bd5484808ebf45bd6a80059d6b9d0c96f74eb6802685a91d9005c6f6349e7328"
+    },
+    {
+      "path": "work/search_huawei_competitions.py",
+      "bytes": 774,
+      "sha256": "bd34cf6bc6fd7dbbc38c7c4471d84e6c4d5955ee7389173d0e6b7c29e8df1dca"
+    },
+    {
+      "path": "work/search_hw_history.py",
+      "bytes": 452,
+      "sha256": "a5a7410087293d144245f0ceaae439f9cc6536f597bdca231b3464a198010566"
+    },
+    {
+      "path": "work/search_robotclaw_github.py",
+      "bytes": 434,
+      "sha256": "7a60f19c4802236f94df40b71b29a129cfc7b4ad3cdf0a171387e2ef6ef61697"
+    },
+    {
+      "path": "work/search_targeted_history.py",
+      "bytes": 1134,
+      "sha256": "f52fe53e632543e89bcd1c2613bb231431bf1bdfd08af0534a8e78a330f5c968"
+    },
+    {
+      "path": "work/sogou_history.html",
+      "bytes": 424842,
+      "sha256": "3c8cce12534266653e1b1bc934ae89fe117eeed44414d51a568eaaf25f1d75e9"
+    },
+    {
+      "path": "work/sogou_q0.html",
+      "bytes": 5730,
+      "sha256": "d5c35acc0a01d98b99fd19947b2d47d5f8a74f75983617a32129d572c6e88d27"
+    },
+    {
+      "path": "work/sogou_q1.html",
+      "bytes": 5721,
+      "sha256": "2512300a50518549443e88d6e165fa1624decad9ab3e26f0c7c3583c2702e8b1"
+    },
+    {
+      "path": "work/sogou_q2.html",
+      "bytes": 5721,
+      "sha256": "3206833d9780273aabfddb286ce14c3214d0364be870e6d29f94751ebb6e18c1"
+    },
+    {
+      "path": "work/sogou_q3.html",
+      "bytes": 5716,
+      "sha256": "d824e99d25a4c572463530c6a79bcb2f9de5cbf5ae7d6249184cbee9d8b6e82a"
+    },
+    {
+      "path": "work/sogou_q4.html",
+      "bytes": 5644,
+      "sha256": "bb97ba4d28e04e68143c8da1f1f55cbaf9fe1af54d13313b5df86c65dcc09e2f"
+    },
+    {
+      "path": "work/summarize_historical_tabs.py",
+      "bytes": 597,
+      "sha256": "4890ae0b0ee123ba9f31126415efdda78316479b137e2d3199003b8251beedaa"
+    }
+  ],
+  "excluded_sensitive_or_transient_files": [],
+  "note": "Includes source, docs, research and run evidence; excludes credentials, VCS internals and caches"
+}

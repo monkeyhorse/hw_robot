@@ -1,0 +1,8 @@
+{
+  "platform": "rk3588",
+  "quantized": false,
+  "toolkit2": "2.3.2",
+  "onnx_sha256": "baf708ca304f4796023669d79c60e16b202f637f2f466710b6b4466076ebe71b",
+  "output_layout": "yolov8_detect_heads",
+  "rknn_sha256": "adf2e6a39e19e44a45c540550871280c43b19e3e50933731f651557db1cbb39f"
+}

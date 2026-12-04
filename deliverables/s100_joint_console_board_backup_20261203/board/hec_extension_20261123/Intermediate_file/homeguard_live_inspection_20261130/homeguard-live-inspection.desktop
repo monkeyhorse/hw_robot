@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=HOMEGUARD 实车巡检
+Exec=/home/wheeltec/homeguard/joint_console_phase2_20261129/start_live_inspection.sh
+Icon=applications-engineering
+Terminal=false
+Categories=Utility;

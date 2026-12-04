@@ -1,0 +1,5 @@
+-r requirements-yolo-runtime.txt
+-r requirements-ui.txt
+imageio-ffmpeg==0.6.0
+tokenizers==0.22.1
+Pillow>=10

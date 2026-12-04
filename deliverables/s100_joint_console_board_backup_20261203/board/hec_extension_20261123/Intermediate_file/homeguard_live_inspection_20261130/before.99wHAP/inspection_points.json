@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "points": [
+    {
+      "id": "b6a451152b2c48ad8d46a22b01ce3cb6",
+      "name": "巡检点 1",
+      "frame": "map",
+      "map_id": "d20ca5bae31df827937f63187d632ab042f283e339e370f4024b7b79acb61f74",
+      "x": 2.9895739896474844,
+      "y": -2.4146258023876315,
+      "yaw": -2.049283043761365,
+      "checks": [
+        {
+          "kind": "door",
+          "expected": "closed",
+          "model": "door_mixed",
+          "resolution": "640x480",
+          "confidence": 70
+        }
+      ],
+      "recorded_at": "2026-11-29T21:22:33.187167+08:00",
+      "waypoints": [
+        {
+          "map_id": "d20ca5bae31df827937f63187d632ab042f283e339e370f4024b7b79acb61f74",
+          "x": 1.8769954628784826,
+          "y": -0.8451830767295111,
+          "yaw": -0.3703975255426113
+        },
+        {
+          "map_id": "d20ca5bae31df827937f63187d632ab042f283e339e370f4024b7b79acb61f74",
+          "x": 2.784951339615694,
+          "y": -1.3626643465900954,
+          "yaw": -0.27880447850133594
+        }
+      ]
+    },
+    {
+      "id": "50d0a8424a574b2db739a009e978efb9",
+      "name": "巡检点 2",
+      "frame": "map",
+      "map_id": "d20ca5bae31df827937f63187d632ab042f283e339e370f4024b7b79acb61f74",
+      "x": 1.8985494911960101,
+      "y": -4.982837193040833,
+      "yaw": 2.5269197466789395,
+      "checks": [
+        {
+          "kind": "window",
+          "expected": "closed",
+          "model": "window",
+          "resolution": "640x480",
+          "confidence": 70
+        },
+        {
+          "kind": "light",
+          "expected": "off",
+          "model": "light",
+          "resolution": "640x480",
+          "confidence": 70
+        }
+      ],
+      "recorded_at": "2026-11-29T21:23:43.072959+08:00",
+      "waypoints": []
+    }
+  ]
+}

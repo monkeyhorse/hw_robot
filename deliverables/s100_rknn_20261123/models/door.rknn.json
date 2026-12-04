@@ -1,0 +1,44 @@
+{
+  "platform": "rk3588",
+  "quantized": false,
+  "toolkit2": "2.3.2",
+  "onnx_sha256": "ac66c72c2a925793203c5bb8f0c02ef7701e46270e8419ea7a622cac67d57cf3",
+  "output_layout": "yolov8_detect_heads",
+  "rknn_sha256": "abcb1ac2be6487efe14082122c449b0eaae9700e86a1b655e8b8e4f6caef4c91",
+  "simulator": {
+    "input_shape": [
+      1,
+      3,
+      512,
+      512
+    ],
+    "raw_output_shapes": [
+      [
+        1,
+        66,
+        64,
+        64
+      ],
+      [
+        1,
+        66,
+        32,
+        32
+      ],
+      [
+        1,
+        66,
+        16,
+        16
+      ]
+    ],
+    "output_shape": [
+      1,
+      6,
+      5376
+    ],
+    "mean_abs_error": 0.027784300968050957,
+    "max_abs_error": 0.7099609375,
+    "input": "synthetic seeded RGB tensor"
+  }
+}
